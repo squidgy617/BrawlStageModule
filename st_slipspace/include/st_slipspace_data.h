@@ -44,6 +44,7 @@ struct stSlipspaceData {
     float enemyDeleteOffsetLeft;
     float enemyDeleteOffsetUp;
     float enemyDeleteOffsetDown;
+    float reservedResourceMem;
 
 
     //STATIC_CHECK(sizeof(stSlipspaceData) == 500)

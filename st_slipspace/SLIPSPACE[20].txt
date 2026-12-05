@@ -761,3 +761,8 @@ Enemy Delete OffsetDown
 Default: 0.0
 	/EndDescription
 0
+
+Reserved StageResource Memory
+Default: 0.0
+	/EndDescription
+0

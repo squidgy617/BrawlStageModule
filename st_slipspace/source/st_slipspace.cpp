@@ -442,7 +442,7 @@ void stSlipspace::update(float deltaFrame)
                         }
                     }
                 }
-                int availableStageMemory = gfHeapManager::getMaxFreeSize(Heaps::StageResource);
+                int availableStageMemory = gfHeapManager::getMaxFreeSize(Heaps::StageResource) - stageData->reservedResourceMem;
                 int myAvailableMemory = availableStageMemory;
                 int availablePokemonMemory = gfHeapManager::getMaxFreeSize(Heaps::PokemonResource);
                 enemyToSpawn->loaded = enemyLoaded;
