@@ -395,7 +395,7 @@ The following values are used by each child of the blacklist bone:
 
 ## Whitelist
 
-Whitelists are child bones of spawners. They allow you to make it so enemies with the blacklisted flag are allowed to appear at that spawner. Unlike exclusive lists, enemies not specified in the list can still spawn, as long as they don't have the blacklisted flag. To create a whitelist, add a child bone to your Spawner with a name starting with "Whitelist". Your spawner may only have a blacklist, whitelist, or exclusive list, no more than one.
+Whitelists are child bones of spawners. They allow you to make it so enemies with the blacklisted flag are allowed to appear at that spawner. Unlike exclusive lists, enemies not specified in the list can still spawn. To create a whitelist, add a child bone to your Spawner with a name starting with "Whitelist". Your spawner may only have a blacklist, whitelist, or exclusive list, no more than one.
 
 Each child bone of the whitelist represents a whitelisted enemy. The final bone in the whitelist should always be named starting with "WhitelistEnd".
 
