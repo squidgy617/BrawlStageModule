@@ -456,3 +456,15 @@ Note that bones shouldn't have identical names, so you should add a suffix after
 When a state ends (it's frame limit is surpassed), the tour will transition to one of the destinations in this list, selected randomly.
 
 **Rotation X** - Index of the state in the "TourStates" bone, zero-indexed. For instance, if this value is set to 0, then the destination represents the first state under `TourStates`.
+
+## State Enemies
+
+Each tour state can have a child bone named starting with `StateEnemies`, which allows you to override the frequency of enemy spawns when that state is active. To do so, add a child bone with a name starting with `StateEnemies` under the tour state. Each child bone of the `StateEnemies` bone represents a single enemy. At the end of the list, there should always be a bone named starting with `StateEnemiesEnd`.
+
+Note that bones shouldn't have identical names, so you should add a suffix after "StateEnemies" or "StateEnemiesEnd", such as adding the parent bone name to the end.
+
+Note that only enemies that have a frequency set *by default* in the `Enemies` bone can be overridden, because enemies with no frequency set in the `Enemies` bone are never loaded for the current stage. If you don't want an enemy to be allowed to queue at stage start, give them a default frequency but disable them in the first tour state.
+
+**Scale X** - Index of enemy in "Enemy" bone, zero-indexed. Whatever index is specified here will be affected. For example, the first entry in your enemy list would have an index of 0.
+
+**Rotation Z** - The frequency to use for the chosen enemy as long as this tour state is active. For example, setting this value to 45 would make it so as long as this tour is active, the enemy at the selected index will have a spawn frequency of 45.

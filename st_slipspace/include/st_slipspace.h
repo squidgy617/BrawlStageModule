@@ -122,10 +122,17 @@ struct StateObject
     int animationIndex;
 };
 
+struct StateEnemy
+{
+    int enemyIndex;
+    int frequency;
+};
+
 struct TourState
 {
     Vector<StateObject*>* stateObjects;
     Vector<int>* destinations;
+    Vector<StateEnemy*>* stateEnemies;
     int frames;
     int targetState;
     int checkpointFlag;
@@ -286,6 +293,7 @@ public:
     gfModule* loadEnemyModule(char* moduleName, HeapType heapType);
     bool unloadEnemyModule(gfModule* module); 
     bool isEnemyModuleOverrideEnabled(EnemyKind enemyKind);
+    int getEnemyFrequencyOverride(EnemyType* enemyType);
 
     //STATIC_CHECK(sizeof(stSlipspace) == 916 + NUM_PLAYERS*4 + sizeof(enemyPacs))
 };
