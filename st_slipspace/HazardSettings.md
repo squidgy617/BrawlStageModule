@@ -321,7 +321,7 @@ sora_enemy.rel file index = 301
 
 **Scale Z** - Starting status/action
 
-**Rotation X** - Blacklisted flag - if set to 1, enemy will never spawn except at spawners where they are explicitly whitelisted
+**Rotation X** - Blacklisting flags - 1: spawn blacklist - enemy will never spawn except at spawners where they are explicitly whitelisted. 2: queue blacklist - enemy will never even be queued or loaded unless a tour state overrides this. If set to 3, enemies are blacklisted from both spawning and queueing.
 
 **Rotation Y** - Persistent Memory - maximum amount of instance memory the enemy could use at any given time, in addition to the memory used to spawn them
 
@@ -467,4 +467,6 @@ Note that only enemies that have a frequency set *by default* in the `Enemies` b
 
 **Scale X** - Index of enemy in "Enemy" bone, zero-indexed. Whatever index is specified here will be affected. For example, the first entry in your enemy list would have an index of 0.
 
-**Rotation Z** - The frequency to use for the chosen enemy as long as this tour state is active. For example, setting this value to 45 would make it so as long as this tour is active, the enemy at the selected index will have a spawn frequency of 45.
+**Rotation X** - The blacklisting flags to use for the chosen enemy as long as this tour state is active. For example, setting this value to 1 would make it so as long as this tour state is active, the enemy at the selected index is blacklisted from spawning.
+
+**Rotation Z** - The frequency to use for the chosen enemy as long as this tour state is active. For example, setting this value to 45 would make it so as long as this tour state is active, the enemy at the selected index will have a spawn frequency of 45.

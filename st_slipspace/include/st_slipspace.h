@@ -66,6 +66,7 @@ class EnemyType
         int resourceMemory;
         int frequency;
         bool blacklisted;
+        bool queueBlacklisted;
         int persistentSize;
         HeapType heapType;
 };
@@ -125,6 +126,8 @@ struct StateObject
 struct StateEnemy
 {
     int enemyIndex;
+    int blacklisted;
+    int queueBlacklisted;
     int frequency;
 };
 
@@ -294,6 +297,7 @@ public:
     bool unloadEnemyModule(gfModule* module); 
     bool isEnemyModuleOverrideEnabled(EnemyKind enemyKind);
     int getEnemyFrequencyOverride(EnemyType* enemyType);
+    bool isEnemyAllowedToQueue(EnemyType* enemyType);
 
     //STATIC_CHECK(sizeof(stSlipspace) == 916 + NUM_PLAYERS*4 + sizeof(enemyPacs))
 };

@@ -232,8 +232,6 @@ void stSlipspace::update(float deltaFrame)
             for (int i = itemsIndex + 1; i < endIndex; i++)
             {
                 nw4r::g3d::ResNodeData* resNodeData = ground->m_sceneModels[0]->m_resMdl.GetResNode(i).ptr();
-                // TODO: Use something other than frequency to determine if an enemy will spawn or not? So we don't have to constantly override for an enemy we only want to spawn in one tour state, for example?
-                // Could we just make it so you can set frequency to -1, which will treat it as 0 but still add them to the typical lists to load?
                 if (resNodeData->m_rotation.m_z > 0) // Only add enemies with frequency > 0
                 {
                     EnemyType* newEnemyType = new (Heaps::StageInstance) EnemyType();
@@ -243,7 +241,9 @@ void stSlipspace::update(float deltaFrame)
                     newEnemyType->size = resNodeData->m_translation.m_y;
                     newEnemyType->assetSize = resNodeData->m_translation.m_z;
                     newEnemyType->frequency = resNodeData->m_rotation.m_z;
-                    newEnemyType->blacklisted = resNodeData->m_rotation.m_x == 1;
+                    int enemyFlags = static_cast<int>(resNodeData->m_rotation.m_x);
+                    newEnemyType->blacklisted = (enemyFlags & (1 << 0)) != 0;
+                    newEnemyType->queueBlacklisted = (enemyFlags & (1 << 1)) != 0;
                     newEnemyType->resourceMemory = 0;
                     newEnemyType->persistentSize = resNodeData->m_rotation.m_y;
                     newEnemyType->loading = false;
@@ -1446,6 +1446,9 @@ void stSlipspace::createObjAshiba(int mdlIndex, int collIndex) {
             {
                 StateEnemy* stateEnemy = new (Heaps::StageInstance) StateEnemy();
                 stateEnemy->enemyIndex = resNodeData->m_scale.m_x;
+                int enemyFlags = static_cast<int>(resNodeData->m_rotation.m_x);
+                stateEnemy->blacklisted = (enemyFlags & (1 << 0)) != 0;
+                stateEnemy->queueBlacklisted = (enemyFlags & (1 << 1)) != 0;
                 stateEnemy->frequency = resNodeData->m_rotation.m_z;
                 _tourStates[_tourStates.size() - 1]->stateEnemies->push(stateEnemy);
             }
@@ -2504,16 +2507,22 @@ int stSlipspace::getRandomEnemy()
     int totalFrequencies = 0;
     for (int j = 0; j < _enemyTypes.size(); j++)
     {
-        totalFrequencies += getEnemyFrequencyOverride(_enemyTypes[j]);
+        if (isEnemyAllowedToQueue(_enemyTypes[j]))
+        {
+            totalFrequencies += getEnemyFrequencyOverride(_enemyTypes[j]);
+        }
     }
     int randomSelection = randi(totalFrequencies);
     for (int j = 0; j < _enemyTypes.size(); j++)
     {
-        if (randomSelection < getEnemyFrequencyOverride(_enemyTypes[j]))
+        if (isEnemyAllowedToQueue(_enemyTypes[j]))
         {
-            return j;
+            if (randomSelection < getEnemyFrequencyOverride(_enemyTypes[j]))
+            {
+                return j;
+            }
+            randomSelection -= getEnemyFrequencyOverride(_enemyTypes[j]);
         }
-        randomSelection -= getEnemyFrequencyOverride(_enemyTypes[j]);
     }
     return 0;
 }
@@ -2997,6 +3006,23 @@ int stSlipspace::getEnemyFrequencyOverride(EnemyType* enemyType)
         }
     }
     return enemyType->frequency;
+}
+
+bool stSlipspace::isEnemyAllowedToQueue(EnemyType* enemyType)
+{
+    int enemyIndex = enemyType->index;
+    TourState* currentState = _tourStates[_tour.currentState];
+    if (_tourStates.size() > 0)
+    {
+        for (int i = 0; i < currentState->stateEnemies->size(); i++)
+        {
+            if (currentState->stateEnemies->get(i)->enemyIndex == enemyIndex)
+            {
+                return !currentState->stateEnemies->get(i)->queueBlacklisted;
+            }
+        }
+    }
+    return !enemyType->queueBlacklisted;
 }
 
 ST_CLASS_INFO;
