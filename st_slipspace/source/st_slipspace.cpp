@@ -233,6 +233,7 @@ void stSlipspace::update(float deltaFrame)
             {
                 nw4r::g3d::ResNodeData* resNodeData = ground->m_sceneModels[0]->m_resMdl.GetResNode(i).ptr();
                 // TODO: Use something other than frequency to determine if an enemy will spawn or not? So we don't have to constantly override for an enemy we only want to spawn in one tour state, for example?
+                // Could we just make it so you can set frequency to -1, which will treat it as 0 but still add them to the typical lists to load?
                 if (resNodeData->m_rotation.m_z > 0) // Only add enemies with frequency > 0
                 {
                     EnemyType* newEnemyType = new (Heaps::StageInstance) EnemyType();
