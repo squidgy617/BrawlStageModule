@@ -215,7 +215,7 @@ void stSlipspace::update(float deltaFrame)
                         newSpawner->groupIndex = i;
                         newSpawner->respawnTimerLength = resNodeData->m_scale.m_x;
                         newSpawner->listSize = 0;
-                        newSpawner->listedEnemies = new Vector<u32>(Heaps::StageInstance);
+                        newSpawner->listedEnemies = new (Heaps::StageInstance) Vector<u32>(Heaps::StageInstance);
                         newSpawner->timer = 0;
                         newSpawner->motionPath = NULL;
                         newSpawner->listType = None;
@@ -315,7 +315,7 @@ void stSlipspace::update(float deltaFrame)
                 ground->getNodeIndexWithFormat(&endIndex, 0, "EnemyGroupEnd%d", i);
                 nw4r::g3d::ResNodeData* enemyGroupData = ground->m_sceneModels[0]->m_resMdl.GetResNode(int(itemsIndex)).ptr();
                 EnemyGroup* enemyGroup = new (Heaps::StageInstance) EnemyGroup();
-                enemyGroup->enemies = new (Heaps::StageInstance) Vector<EnemyGroupItem*>();
+                enemyGroup->enemies = new (Heaps::StageInstance) Vector<EnemyGroupItem*>(Heaps::StageInstance);
                 _enemyGroups.push(enemyGroup);
                 for (int j = itemsIndex + 1; j < endIndex; j++)
                 {
@@ -1410,9 +1410,9 @@ void stSlipspace::createObjAshiba(int mdlIndex, int collIndex) {
             {
                 TourState* tourState = new (Heaps::StageInstance) TourState();
                 tourState->frames = resNodeData->m_rotation.m_x;
-                tourState->stateObjects = new Vector<StateObject*>(Heaps::StageInstance);
-                tourState->destinations = new Vector<int>(Heaps::StageInstance);
-                tourState->stateEnemies = new Vector<StateEnemy*>(Heaps::StageInstance);
+                tourState->stateObjects = new (Heaps::StageInstance) Vector<StateObject*>(Heaps::StageInstance);
+                tourState->destinations = new (Heaps::StageInstance) Vector<int>(Heaps::StageInstance);
+                tourState->stateEnemies = new (Heaps::StageInstance) Vector<StateEnemy*>(Heaps::StageInstance);
                 tourState->targetState = resNodeData->m_rotation.m_y;
                 tourState->checkpointFlag = resNodeData->m_rotation.m_z;
                 tourState->hasBeenHit = false;
