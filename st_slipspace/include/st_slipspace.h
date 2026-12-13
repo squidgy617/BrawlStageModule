@@ -68,6 +68,7 @@ class EnemyType
         bool blacklisted;
         bool queueBlacklisted;
         int persistentSize;
+        int maxInQueue;
         HeapType heapType;
 };
 

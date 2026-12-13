@@ -327,6 +327,8 @@ sora_enemy.rel file index = 301
 
 **Rotation Z** - Frequency of enemy spawns, 1 - 100, 0 means enemy will never spawn
 
+**Translation X** - Max enemies in queue. This is the max number of this enemy type that can be in the spawn queue at any time. If set to 0, there is no limit.
+
 **Translation Y** - Instance Memory
 
 **Translation Z** - Resource Memory

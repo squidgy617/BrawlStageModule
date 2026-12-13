@@ -241,6 +241,7 @@ void stSlipspace::update(float deltaFrame)
                     newEnemyType->size = resNodeData->m_translation.m_y;
                     newEnemyType->assetSize = resNodeData->m_translation.m_z;
                     newEnemyType->frequency = resNodeData->m_rotation.m_z;
+                    newEnemyType->maxInQueue = resNodeData->m_translation.m_x;
                     int enemyFlags = static_cast<int>(resNodeData->m_rotation.m_x);
                     newEnemyType->blacklisted = (enemyFlags & (1 << 0)) != 0;
                     newEnemyType->queueBlacklisted = (enemyFlags & (1 << 1)) != 0;
@@ -654,7 +655,7 @@ void stSlipspace::update(float deltaFrame)
             }
         }
         // OSReport("OverlayStage: %d \n", gfHeapManager::getMaxFreeSize(Heaps::OverlayStage));
-        // OSReport("Queued spawns: %d, %d, %d, %d, %d \n", _enemyTypes[_spawnQueue[0]]->enemyId, _enemyTypes[_spawnQueue[1]]->enemyId, _enemyTypes[_spawnQueue[2]]->enemyId, _enemyTypes[_spawnQueue[3]]->enemyId, _enemyTypes[_spawnQueue[4]]->enemyId);
+        OSReport("Queued spawns: %d, %d, %d, %d, %d \n", _enemyTypes[_spawnQueue[0]]->enemyId, _enemyTypes[_spawnQueue[1]]->enemyId, _enemyTypes[_spawnQueue[2]]->enemyId, _enemyTypes[_spawnQueue[3]]->enemyId, _enemyTypes[_spawnQueue[4]]->enemyId);
     }
 
     // Initialize respawns
@@ -3010,6 +3011,23 @@ int stSlipspace::getEnemyFrequencyOverride(EnemyType* enemyType)
 
 bool stSlipspace::isEnemyAllowedToQueue(EnemyType* enemyType)
 {
+    // First check if the max number of this enemy type has been reached
+    if (_spawnQueue.size() > 0 && enemyType->maxInQueue > 0)
+    {
+        int queueCount = 0;
+        for (int i = 0; i < _spawnQueue.size(); i++)
+        {
+            if (_enemyTypes[_spawnQueue[i]]->index == enemyType->index)
+            {
+                queueCount++;
+            }
+        }
+        if (queueCount >= enemyType->maxInQueue)
+        {
+            return false;
+        }
+    }
+    // Then check if tour state overrides ability to queue
     int enemyIndex = enemyType->index;
     TourState* currentState = _tourStates[_tour.currentState];
     if (_tourStates.size() > 0)
