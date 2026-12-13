@@ -655,7 +655,7 @@ void stSlipspace::update(float deltaFrame)
             }
         }
         // OSReport("OverlayStage: %d \n", gfHeapManager::getMaxFreeSize(Heaps::OverlayStage));
-        OSReport("Queued spawns: %d, %d, %d, %d, %d \n", _enemyTypes[_spawnQueue[0]]->enemyId, _enemyTypes[_spawnQueue[1]]->enemyId, _enemyTypes[_spawnQueue[2]]->enemyId, _enemyTypes[_spawnQueue[3]]->enemyId, _enemyTypes[_spawnQueue[4]]->enemyId);
+        // OSReport("Queued spawns: %d, %d, %d, %d, %d \n", _enemyTypes[_spawnQueue[0]]->enemyId, _enemyTypes[_spawnQueue[1]]->enemyId, _enemyTypes[_spawnQueue[2]]->enemyId, _enemyTypes[_spawnQueue[3]]->enemyId, _enemyTypes[_spawnQueue[4]]->enemyId);
     }
 
     // Initialize respawns
