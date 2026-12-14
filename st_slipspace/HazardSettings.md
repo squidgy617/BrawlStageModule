@@ -319,6 +319,8 @@ sora_enemy.rel file index = 301
 
 **Scale X** - Enemy Id. To load an enemy variant instead, write the enemy ID in hex like XXXXYY, where XXXX is the variant ID and YY is the enemy ID. Convert this value to decimal and place it in this field to load that variant. Enemy variant PAC files are named EnmEnemyNameXX.pac and EnmEnemyNameXXBrres.pac.
 
+**Scale Y** - Item ID to load with the enemy. The item's files will be loaded along with the enemy when the enemy is first loaded into the stage to prevent potential crashes if the enemy loads before their item files. If set to 0, no item files will be loaded for the enemy.
+
 **Scale Z** - Starting status/action
 
 **Rotation X** - Blacklisting flags - 1: spawn blacklist - enemy will never spawn except at spawners where they are explicitly whitelisted. 2: queue blacklist - enemy will never even be queued or loaded unless a tour state overrides this. If set to 3, enemies are blacklisted from both spawning and queueing.

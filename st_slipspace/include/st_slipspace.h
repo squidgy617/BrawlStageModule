@@ -61,6 +61,7 @@ class EnemyType
         int startStatus;
         int size;
         int assetSize;
+        int itemId;
         bool loading;
         bool loaded;
         int resourceMemory;

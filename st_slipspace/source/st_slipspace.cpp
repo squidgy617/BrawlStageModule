@@ -237,6 +237,7 @@ void stSlipspace::update(float deltaFrame)
                     EnemyType* newEnemyType = new (Heaps::StageInstance) EnemyType();
                     newEnemyType->index = maxEnemyIndex;
                     newEnemyType->enemyId = resNodeData->m_scale.m_x;
+                    newEnemyType->itemId = resNodeData->m_scale.m_y;
                     newEnemyType->startStatus = resNodeData->m_scale.m_z;
                     newEnemyType->size = resNodeData->m_translation.m_y;
                     newEnemyType->assetSize = resNodeData->m_translation.m_z;
@@ -425,7 +426,7 @@ void stSlipspace::update(float deltaFrame)
                 emManager *enemyManager = emManager::getInstance();
                 int enemyCreateId = enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)enemyToSpawn->enemyId);
                 // Check if enemy archive is already loaded
-                bool enemyLoaded = enemyManager->isCompArchive(enemyCreateId);
+                bool enemyLoaded = enemyManager->isCompArchive(enemyCreateId) && (enemyToSpawn->itemId <= 0 || itemManager->isCompItemKindArchive((itKind)enemyToSpawn->itemId, 0, true));
                 // Check if shared enemies are already loaded
                 bool sharedEnemyLoaded = false;
                 int sharedResourceSize = 0;
@@ -483,6 +484,10 @@ void stSlipspace::update(float deltaFrame)
                         gfArchive* primFaceBrres;
                         this->getEnemyPac(&brres, &param, &enmCommon, &primFaceBrres, (EnemyKind)enemyToSpawn->enemyId);
                         int result = enemyManager->preloadArchive(param, brres, enmCommon, primFaceBrres, (EnemyKind)enemyToSpawn->enemyId, true, heap);
+                        if (enemyToSpawn->itemId > 0)
+                        {
+                            itemManager->preloadItemKindArchive((itKind)enemyToSpawn->itemId, 0, itArchive::Temp, true);
+                        }
                         enemyToSpawn->loading = true;
                         enemyToSpawn->resourceMemory = myAvailableMemory;
                         enemyToSpawn->heapType = heap;
@@ -561,6 +566,7 @@ void stSlipspace::update(float deltaFrame)
                         break;
                     }
                 }
+                // TODO: actually make it so this can be overridden by state, currently unused
                 // Check if enemy is in blacklist
                 bool blacklisted = false;
                 if (_spawners[si]->listType == Blacklist)
