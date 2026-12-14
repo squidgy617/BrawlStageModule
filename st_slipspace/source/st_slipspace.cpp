@@ -557,7 +557,7 @@ void stSlipspace::update(float deltaFrame)
                 int availableStageInstance = gfHeapManager::getMaxFreeSize(Heaps::StageInstance);
                 int availableItemExtraResource = gfHeapManager::getMaxFreeSize(Heaps::ItemExtraResource);
                 // Check if enemy is in whitelist
-                bool whitelisted = _spawners[si]->listType != ExclusiveList && !enemyToSpawn->blacklisted;
+                bool whitelisted = _spawners[si]->listType != ExclusiveList && isEnemyAllowedToSpawn(enemyToSpawn);
                 for (int k = 0; k < _spawners[si]->listSize; k++)
                 {
                     if (_spawners[si]->listedEnemies->get(k) == enemyToSpawn->index)
@@ -566,7 +566,6 @@ void stSlipspace::update(float deltaFrame)
                         break;
                     }
                 }
-                // TODO: actually make it so this can be overridden by state, currently unused
                 // Check if enemy is in blacklist
                 bool blacklisted = false;
                 if (_spawners[si]->listType == Blacklist)
@@ -3047,6 +3046,24 @@ bool stSlipspace::isEnemyAllowedToQueue(EnemyType* enemyType)
         }
     }
     return !enemyType->queueBlacklisted;
+}
+
+bool stSlipspace::isEnemyAllowedToSpawn(EnemyType* enemyType)
+{
+    // Check if tour state overrides ability to spawn
+    int enemyIndex = enemyType->index;
+    TourState* currentState = _tourStates[_tour.currentState];
+    if (_tourStates.size() > 0)
+    {
+        for (int i = 0; i < currentState->stateEnemies->size(); i++)
+        {
+            if (currentState->stateEnemies->get(i)->enemyIndex == enemyIndex)
+            {
+                return !currentState->stateEnemies->get(i)->blacklisted;
+            }
+        }
+    }
+    return !enemyType->blacklisted;
 }
 
 ST_CLASS_INFO;

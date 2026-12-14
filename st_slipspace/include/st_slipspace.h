@@ -300,6 +300,7 @@ public:
     bool isEnemyModuleOverrideEnabled(EnemyKind enemyKind);
     int getEnemyFrequencyOverride(EnemyType* enemyType);
     bool isEnemyAllowedToQueue(EnemyType* enemyType);
+    bool isEnemyAllowedToSpawn(EnemyType* enemyType);
 
     //STATIC_CHECK(sizeof(stSlipspace) == 916 + NUM_PLAYERS*4 + sizeof(enemyPacs))
 };
