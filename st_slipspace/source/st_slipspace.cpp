@@ -2108,7 +2108,7 @@ void stSlipspace::putEnemy(EnemyType* enemyToSpawn, int startStatus, Vec2f* pos,
 
     int id = enemyManager->createEnemy(&create);
     Enemy* enemy = enemyManager->getEnemyPtrFromId(id);
-    enemy->m_moduleAccesser->getCameraModule().setEnableCamera(0, -1);
+    enemy->m_moduleAccesser->getCameraModule().setEnableCamera(true, -1);
 
     // Play spawn GFX
     // TODO: Allow this to be disabled for enemies with their own spawn animations (Puppit, Armight), also somehow make the position more accurate?
