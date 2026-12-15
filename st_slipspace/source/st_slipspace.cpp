@@ -655,7 +655,10 @@ void stSlipspace::update(float deltaFrame)
                 {
                     // Select random enemy
                     int randomIndex = getRandomEnemy();
-                    _spawnQueue.push(randomIndex); // Spawn random enemy from enemy list
+                    if (randomIndex > -1)
+                    {
+                        _spawnQueue.push(randomIndex); // Spawn random enemy from enemy list
+                    }
                 }
             }
         }
@@ -2530,7 +2533,7 @@ int stSlipspace::getRandomEnemy()
             randomSelection -= getEnemyFrequencyOverride(_enemyTypes[j]);
         }
     }
-    return 0;
+    return -1;
 }
 
 stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int enemyCreateId, int enemyMessageKind)
@@ -2621,7 +2624,7 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
                 }
                 // Unload enemy resources on defeat if it is the last enemy of that type and the next enemy in queue is not the same type
                 if (enemyManager->getEnemyCountFromKind((EnemyKind) spawnedEnemy->enemyType->enemyId) < 1
-                    && (_spawnQueue.size() > 0 && _enemyTypes[_spawnQueue[0]]->enemyId != spawnedEnemy->enemyType->enemyId))
+                    && (_spawnQueue.size() <= 0 || _enemyTypes[_spawnQueue[0]]->enemyId != spawnedEnemy->enemyType->enemyId))
                 {
                     OSReport("Unloading resources for enemy %d. \n", spawnedEnemy->enemyType->enemyId);
                     int enemyCreateId = enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)spawnedEnemy->enemyType->enemyId);
