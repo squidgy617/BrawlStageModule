@@ -447,6 +447,8 @@ Each tour state has a child bone named starting with `StateObjects`, which defin
 
 Note that bones shouldn't have identical names, so you should add a suffix after "StateObjects" or "StateObjectsEnd", such as adding the parent bone name to the end.
 
+**Scale X** - Frame animation speed multiplier
+
 **Rotation X** - Index of the tour object in the "TourObjects" bone, zero-indexed. Whatever index is specified here will determine what model is modified. For example, the first entry in your TourObjects list would have an index of 0.
 
 **Rotation Y** - Index of animation that should play in the model data of your tour object. For instance, if set to 0, the first CHR0 animation for your model will play when this state is active. If set to 1, the second animation will play.

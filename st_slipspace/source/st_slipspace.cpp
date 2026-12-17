@@ -38,6 +38,7 @@ static stClassInfoImpl<Stages::TBreak, stSlipspace> classInfo = stClassInfoImpl<
 int KO_PLAYERINDEX = 6; // We store KOs on player index 6 (player 7) which is a multi-man slot, not a real player
 int DEATH_COIN_PERCENT = 10; // Percentage of coins players lose on death in coin battles
 int DEATH_KO_PERCENT = 10; // Percentage of KOs players lose on death in timed battles
+EfID DIFFICULTY_GFX = ef_ptc_adv_cmn_cannon_3; // Hijack the cannon3 GFX from Subspace to use for difficulty display
 
 int _enemyCount = 0; // Number of enemies currently spawned
 int _spawnerCount = 0; // Number of spawners in stage
@@ -45,7 +46,7 @@ int _spawnGroupCount = 0; // Number of spawner groups in stage
 int _enemyTypeCount = 0; // Number of different types of enemies that can spawn
 int _maxFrequency = 0; // Highest enemy frequency in stage
 int _respawnPointCount = 0; // Number of respawn points in stage;
-int _difficulty = 5; // Difficulty
+int _difficulty = 5; // Difficulty, default normal
 int _checkpointCount = 0; // Number of checkpoints in the stage tour
 TourState* _lastCheckpoint = NULL; // The last checkpoint tour state that was hit
 grTourObject* _stagePositionTourObject = NULL; // Stage position tour object
@@ -66,6 +67,8 @@ Vector<TourState*> _tourStates(Heaps::StageInstance); // list of tour states
 Vector<EnemyPac*> _enemyPacs(Heaps::StageInstance);
 Tour _tour; // Tour
 Vector<EnemyModule*> _loadedEnemyModules(Heaps::StageInstance); // List of loaded enemy modules
+
+bool _effectShown = false;
 
 stSlipspace* stSlipspace::create()
 {
@@ -105,6 +108,108 @@ void stSlipspace::update(float deltaFrame)
     if (g_ftManager->m_isTeams)
     {
         g_GameGlobal->m_resultInfo->m_playersResultInfo[KO_PLAYERINDEX].m_teamNo = 5;
+    }
+
+    // Handle difficulty select
+    gfSceneManager* sceneManager = gfSceneManager::getInstance();
+    if (sceneManager != NULL && sceneManager->m_currentScene != NULL)
+    {
+        scMelee* melee = static_cast<scMelee*>(sceneManager->m_currentScene);
+        if (melee->m_operatorReadyGo != NULL && g_ftManager->m_entryManager != NULL)
+        {
+            stOperator* readyGo = static_cast<stOperator*>(melee->m_operatorReadyGo);
+
+            // Allow selecting difficulty before countdown starts
+            if (readyGo->m_state < 3)
+            {
+                static gfPadStatus status;
+                g_gfPadSystem->getSysPadStatus(GF_PAD_SYSTEM_GET_ALL_PADS, &status);
+                int mask = GF_PAD_BUTTON_BIT_DPAD_DOWN | GF_PAD_BUTTON_BIT_DPAD_LEFT | GF_PAD_BUTTON_BIT_DPAD_RIGHT | GF_PAD_BUTTON_BIT_DPAD_UP;
+                switch (status.m_buttonsHeld.bits & mask)
+                {
+                    case GF_PAD_BUTTON_BIT_DPAD_DOWN:
+                        _difficulty = 2; // Easy
+                        break;
+                    case GF_PAD_BUTTON_BIT_DPAD_LEFT:
+                        _difficulty = 8; // Hard
+                        break;
+                    case GF_PAD_BUTTON_BIT_DPAD_RIGHT:
+                        _difficulty = 11; // Very Hard
+                        break;
+                    case GF_PAD_BUTTON_BIT_DPAD_UP:
+                        _difficulty = 14; // Intense
+                        break;
+                    default:
+                        break;
+                }
+            }
+            // Display difficulty when countdown starts (state 3 is start of countdown)
+            else if (readyGo->m_state == 3 && !_effectShown)
+            {
+                // Disable player tags
+                // for (int i = 0; i < g_ftManager->getEntryCount(); i++) 
+                // {
+                //     int entryId = g_ftManager->getEntryIdFromIndex(i);
+                //     Fighter* fighter = g_ftManager->getFighter(entryId, -1);
+                //     soWorkManageModule& work = fighter->m_moduleAccesser->getWorkManageModule();
+                //     work.offFlag(Fighter::Instance::Work::Flag_Cursor);
+                //     work.offFlag(Fighter::Instance::Work::Flag_Name_Cursor);
+                //     fighter->setCursor(false);
+                //     fighter->setNameCursor(false);
+                // }
+                // Set index of animation and SFX based on selected difficulty
+                int effectIndex = 1;
+                int difficultySfx = 0;
+                int volume = 1;
+                switch (_difficulty)
+                {
+                    case 2:
+                        effectIndex = 0;
+                        difficultySfx = 0x20;
+                        volume = 2;
+                        break;
+                    case 5:
+                        effectIndex = 1;
+                        break;
+                    case 8:
+                        effectIndex = 2;
+                        difficultySfx = 0x1D;
+                        volume = 2;
+                        break;
+                    case 11:
+                        effectIndex = 3;
+                        difficultySfx = 0x1A;
+                        volume = 2;
+                        break;
+                    case 14:
+                        effectIndex = 4;
+                        difficultySfx = 0x17;
+                        volume = 3;
+                        break;
+                }
+                // Draw 2D effect on screen
+                Vec3f pos = Vec3f(0, -10, 0);
+                Vec3f rot = Vec3f(0, 0, 0);
+                Vec3f scale = Vec3f(0.25, 0.25, 0.25);
+                g_ecMgr->setDrawPrio(1);
+                g_ecMgr->preSet2dScene(true);
+                g_ecMgr->preSetAnmIdx(effectIndex, effectIndex, effectIndex, effectIndex, effectIndex, effectIndex);
+                g_ecMgr->setEffect(ef_ptc_adv_cmn_cannon_3, &pos, &rot, &scale);
+                g_ecMgr->preSetAnmIdx(0, 0, 0, 0, 0, 0);
+                g_ecMgr->preSet2dScene(false);
+                g_ecMgr->setDrawPrio(0xffffffff);
+                // Play SFX
+                if (difficultySfx > 0)
+                {
+                    // Jank volume control
+                    for (int i = 0; i < volume; i++)
+                    {
+                        playSeBasic((SndID)difficultySfx, 0);
+                    }
+                }
+                _effectShown = true;
+            }
+        }
     }
 
     // Dynamic blast zone stuff
@@ -814,6 +919,7 @@ void stSlipspace::update(float deltaFrame)
                 if (tourObject != NULL)
                 {
                     tourObject->setMotion(newState->stateObjects->get(i)->animationIndex);
+                    tourObject->setMotionRatio(newState->stateObjects->get(i)->animSpeed);
                     _tour.currentFrame = 0;
                     _tour.currentState = currentState->destinations->get(destIndex);
                 }
@@ -874,30 +980,6 @@ void stSlipspace::update(float deltaFrame)
 }
 void stSlipspace::createObj()
 {
-    // Difficulty select
-    static gfPadStatus status;
-    g_gfPadSystem->getSysPadStatus(GF_PAD_SYSTEM_GET_ALL_PADS, &status);
-    int mask = GF_PAD_BUTTON_BIT_DPAD_DOWN | GF_PAD_BUTTON_BIT_DPAD_LEFT | GF_PAD_BUTTON_BIT_DPAD_RIGHT | GF_PAD_BUTTON_BIT_DPAD_UP;
-    switch (status.m_buttonsHeld.bits & mask)
-    {
-        case GF_PAD_BUTTON_BIT_DPAD_DOWN:
-            _difficulty = 2; // Easy
-            break;
-        case GF_PAD_BUTTON_BIT_DPAD_LEFT:
-            _difficulty = 8; // Hard
-            break;
-        case GF_PAD_BUTTON_BIT_DPAD_RIGHT:
-            _difficulty = 11; // Very Hard
-            break;
-        case GF_PAD_BUTTON_BIT_DPAD_UP:
-            _difficulty = 14; // Intense
-            break;
-        default:
-            _difficulty = 5; // Normal
-            break;
-    }
-    OSReport("Difficulty %d \n", _difficulty);
-
     if (g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameMode == Game_Mode_Target) {
         this->patchInstructions();
     }
@@ -1442,6 +1524,7 @@ void stSlipspace::createObjAshiba(int mdlIndex, int collIndex) {
                 StateObject* stateObject = new (Heaps::StageInstance) StateObject();
                 stateObject->objectIndex = resNodeData->m_rotation.m_x;
                 stateObject->animationIndex = resNodeData->m_rotation.m_y;
+                stateObject->animSpeed = resNodeData->m_scale.m_x;
                 _tourStates[_tourStates.size() - 1]->stateObjects->push(stateObject);
             }
             // Add destinations
@@ -2114,6 +2197,7 @@ void stSlipspace::putEnemy(EnemyType* enemyToSpawn, int startStatus, Vec2f* pos,
     // TODO: Allow this to be disabled for enemies with their own spawn animations (Puppit, Armight), also somehow make the position more accurate?
     g_ecMgr->setDrawPrio(1);
     g_ecMgr->setEffect(ef_ptc_adv_cmn_in_enem, &create.m_startPos);
+    g_ecMgr->setDrawPrio(0xffffffff);
 
     // Increase enemy count
     _enemyCount++;

@@ -123,6 +123,7 @@ struct StateObject
 {
     int objectIndex;
     int animationIndex;
+    float animSpeed;
 };
 
 struct StateEnemy
