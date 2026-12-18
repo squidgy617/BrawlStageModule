@@ -2672,7 +2672,7 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
                     emManager* enemyManager = emManager::getInstance();
                     Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
                     soDamageAttackerInfo* attackerInfo = enemy->m_moduleAccesser->getDamageModule().getAttackerInfo();
-                    // TODO: Check if there is a proper direct attacker and use that if there is one, so Goomba stomps count?
+                    // TODO: Figure out how to handle Goomba stomps? Might require hardcoding...
                     int playerEntryId = g_ftManager->getEntryIdFromTaskId(attackerInfo->m_indirectTaskId, (int*)0x0);
                     if (playerEntryId != -1)
                     {
