@@ -2146,6 +2146,7 @@ void stSlipspace::putEnemy(EnemyType* enemyToSpawn, int startStatus, Vec2f* pos,
         spawner->motionPath->getNodePosition(&groundPos, 0, spawner->nodeName);
         create.m_startPos = Vec3f(groundPos.m_x, groundPos.m_y, 0.0);
     }
+    // TODO: Maybe hardcode this for Koopa for now. For Koopa this is the item ID to spawn, apparently. Eventually could do proper epbm functionality.
     create.m_epbm = NULL;
     create.m_epsp = NULL;
     create.m_parentCreateId = 0xFFFF;
