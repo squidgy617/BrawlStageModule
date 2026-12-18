@@ -652,11 +652,16 @@ void stSlipspace::update(float deltaFrame)
         // Iterate through spawners and spawn enemies
         for (int i = 0; i < availableSpawnerCount && _enemyCount < stageData->maxSpawns && _spawnQueue.size() > 0; i++)
         {
+            int si = randomizedSpawnerIndexes[i];
+            // Check if spawner is still available, and if not, skip it
+            if (!canSpawnEnemyInGroup(_spawners[si]->groupIndex))
+            {
+                continue;
+            }
             // Iterate through spawn queue to attempt to spawn each enemy at this spawn point
             for (int j = 0; j < _spawnQueue.size(); j++)
             {
                 EnemyType* enemyToSpawn = _enemyTypes[_spawnQueue[j]];
-                int si = randomizedSpawnerIndexes[i];
                 emManager *enemyManager = emManager::getInstance();
                 // Only spawn enemies from available spawners and if enemy assets are loaded
                 int availableStageInstance = gfHeapManager::getMaxFreeSize(Heaps::StageInstance);
