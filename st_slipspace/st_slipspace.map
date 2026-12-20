@@ -756,11 +756,11 @@ Link map of _prolog
   0000f720 0000e0 0000f720 0000f760  4 findOrCreateTourObject__11stSlipspaceFi 	st_slipspace.o 
   0000f800 0000dc 0000f800 0000f840  4 inBlastZone__11stSlipspaceF5Vec2f 	st_slipspace.o 
   0000f8dc 0000dc 0000f8dc 0000f91c  4 inCameraRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
-  0000f9b8 0000f0 0000f9b8 0000f9f8  4 inEnemyDeleteRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
-  0000faa8 000040 0000faa8 0000fae8  4 getGroupEnemyCount__11stSlipspaceFi 	st_slipspace.o 
-  0000fae8 00008c 0000fae8 0000fb28  4 canSpawnEnemyInGroup__11stSlipspaceFi 	st_slipspace.o 
-  0000fb74 00010c 0000fb74 0000fbb4  4 getRandomEnemy__11stSlipspaceFv 	st_slipspace.o 
-  0000fc80 000574 0000fc80 0000fcc0  4 getDestroyBossParamCommon__11stSlipspaceFUlii 	st_slipspace.o 
+  0000f9b8 000100 0000f9b8 0000f9f8  4 inEnemyDeleteRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
+  0000fab8 000040 0000fab8 0000faf8  4 getGroupEnemyCount__11stSlipspaceFi 	st_slipspace.o 
+  0000faf8 00008c 0000faf8 0000fb38  4 canSpawnEnemyInGroup__11stSlipspaceFi 	st_slipspace.o 
+  0000fb84 00010c 0000fb84 0000fbc4  4 getRandomEnemy__11stSlipspaceFv 	st_slipspace.o 
+  0000fc90 000564 0000fc90 0000fcd0  4 getDestroyBossParamCommon__11stSlipspaceFUlii 	st_slipspace.o 
   000101f4 000038 000101f4 00010234  4 erase__18soArrayList<Ul,32>Fl 	st_slipspace.o 
   0001022c 00007c 0001022c 0001026c  4 at__18soArrayList<Ul,32>Fl 	st_slipspace.o 
   000102a8 000008 000102a8 000102e8  4 capacity__18soArrayList<Ul,32>CFv 	st_slipspace.o 
@@ -998,12 +998,12 @@ Link map of _prolog
   00000210 000008 00000210 00012850  8 @21705 	st_slipspace.o 
   00000218 000008 00000218 00012858  8 @21706 	st_slipspace.o 
   00000220 000008 00000220 00012860  8 @21711 	st_slipspace.o 
-  00000228 000004 00000228 00012868  4 @22509 	st_slipspace.o 
-  0000022c 000004 0000022c 0001286c  4 @22510 	st_slipspace.o 
-  00000230 000004 00000230 00012870  4 @22511 	st_slipspace.o 
-  00000238 000008 00000238 00012878  8 @22788 	st_slipspace.o 
-  00000240 000008 00000240 00012880  8 @22976 	st_slipspace.o 
-  00000248 000004 00000248 00012888  4 @23023 	st_slipspace.o 
+  00000228 000004 00000228 00012868  4 @22498 	st_slipspace.o 
+  0000022c 000004 0000022c 0001286c  4 @22499 	st_slipspace.o 
+  00000230 000004 00000230 00012870  4 @22500 	st_slipspace.o 
+  00000238 000008 00000238 00012878  8 @22777 	st_slipspace.o 
+  00000240 000008 00000240 00012880  8 @22965 	st_slipspace.o 
+  00000248 000004 00000248 00012888  4 @23012 	st_slipspace.o 
 
 
 .data section layout
@@ -1387,40 +1387,40 @@ Link map of _prolog
   00003204 000007 00003204 00015a94  4 @21438 	st_slipspace.o 
   0000320c 00000d 0000320c 00015a9c  4 @21622 	st_slipspace.o 
   00003220 000030 00003220 00015ab0  8 @21624 	st_slipspace.o 
-  00003250 000024 00003250 00015ae0  4 @22512 	st_slipspace.o 
-  00003274 00002b 00003274 00015b04  4 @23259 	st_slipspace.o 
-  000032a0 000014 000032a0 00015b30  4 @23260 	st_slipspace.o 
+  00003250 000024 00003250 00015ae0  4 @22501 	st_slipspace.o 
+  00003274 00002b 00003274 00015b04  4 @23248 	st_slipspace.o 
+  000032a0 000014 000032a0 00015b30  4 @23249 	st_slipspace.o 
   000032b8 000008 000032b8 00015b48  8 __RTTI__44soEventUnitWrapper<22ftOutsideEventObserver> 	st_slipspace.o 
   000032c0 0002e4 000032c0 00015b50  4 __vt__11stSlipspace 	st_slipspace.o 
-  000035a4 00000c 000035a4 00015e34  4 @23261 	st_slipspace.o 
-  000035b0 000034 000035b0 00015e40  4 @23262 	st_slipspace.o 
+  000035a4 00000c 000035a4 00015e34  4 @23250 	st_slipspace.o 
+  000035b0 000034 000035b0 00015e40  4 @23251 	st_slipspace.o 
   000035e8 000008 000035e8 00015e78  8 __RTTI__11stSlipspace 	st_slipspace.o 
-  000035f0 000017 000035f0 00015e80  4 @23263 	st_slipspace.o 
-  00003608 00000c 00003608 00015e98  4 @23264 	st_slipspace.o 
+  000035f0 000017 000035f0 00015e80  4 @23252 	st_slipspace.o 
+  00003608 00000c 00003608 00015e98  4 @23253 	st_slipspace.o 
   00003618 000008 00003618 00015ea8  8 __RTTI__22ftOutsideEventObserver 	st_slipspace.o 
   00003620 00000c 00003620 00015eb0  4 __vt__41soEventObserver<22ftOutsideEventObserver> 	st_slipspace.o 
-  00003630 000028 00003630 00015ec0  8 @23265 	st_slipspace.o 
+  00003630 000028 00003630 00015ec0  8 @23254 	st_slipspace.o 
   00003658 000008 00003658 00015ee8  8 __RTTI__41soEventObserver<22ftOutsideEventObserver> 	st_slipspace.o 
-  00003660 000008 00003660 00015ef0  8 @23266 	st_slipspace.o 
-  00003668 00001c 00003668 00015ef8  4 @23267 	st_slipspace.o 
+  00003660 000008 00003660 00015ef0  8 @23255 	st_slipspace.o 
+  00003668 00001c 00003668 00015ef8  4 @23256 	st_slipspace.o 
   00003688 000008 00003688 00015f18  8 __RTTI__7stMelee 	st_slipspace.o 
-  00003690 000010 00003690 00015f20  8 @23268 	st_slipspace.o 
-  000036a0 000014 000036a0 00015f30  4 @23269 	st_slipspace.o 
+  00003690 000010 00003690 00015f20  8 @23257 	st_slipspace.o 
+  000036a0 000014 000036a0 00015f30  4 @23258 	st_slipspace.o 
   000036b8 000008 000036b8 00015f48  8 __RTTI__15stCommonGimmick 	st_slipspace.o 
-  000036c0 000006 000036c0 00015f50  4 @23270 	st_slipspace.o 
-  000036c8 00000c 000036c8 00015f58  4 @23271 	st_slipspace.o 
+  000036c0 000006 000036c0 00015f50  4 @23259 	st_slipspace.o 
+  000036c8 00000c 000036c8 00015f58  4 @23260 	st_slipspace.o 
   000036d8 000008 000036d8 00015f68  8 __RTTI__5Stage 	st_slipspace.o 
-  000036e0 00000c 000036e0 00015f70  4 @23272 	st_slipspace.o 
-  000036ec 00000c 000036ec 00015f7c  4 @23273 	st_slipspace.o 
+  000036e0 00000c 000036e0 00015f70  4 @23261 	st_slipspace.o 
+  000036ec 00000c 000036ec 00015f7c  4 @23262 	st_slipspace.o 
   000036f8 000008 000036f8 00015f88  8 __RTTI__11soEventUnit 	st_slipspace.o 
-  00003700 000014 00003700 00015f90  4 @23274 	st_slipspace.o 
+  00003700 000014 00003700 00015f90  4 @23263 	st_slipspace.o 
   00003718 000008 00003718 00015fa8  8 __RTTI__19soNullableInterface 	st_slipspace.o 
-  00003720 000007 00003720 00015fb0  4 @23275 	st_slipspace.o 
+  00003720 000007 00003720 00015fb0  4 @23264 	st_slipspace.o 
   00003730 000014 00003730 00015fc0  4 __vt__33stClassInfoImpl<56,11stSlipspace> 	st_slipspace.o 
-  00003744 000021 00003744 00015fd4  4 @23627 	st_slipspace.o 
-  00003768 00000c 00003768 00015ff8  4 @23628 	st_slipspace.o 
+  00003744 000021 00003744 00015fd4  4 @23616 	st_slipspace.o 
+  00003768 00000c 00003768 00015ff8  4 @23617 	st_slipspace.o 
   00003778 000008 00003778 00016008  8 __RTTI__33stClassInfoImpl<56,11stSlipspace> 	st_slipspace.o 
-  00003780 00000c 00003780 00016010  4 @23629 	st_slipspace.o 
+  00003780 00000c 00003780 00016010  4 @23618 	st_slipspace.o 
   00003790 000008 00003790 00016020  8 __RTTI__11stClassInfo 	st_slipspace.o 
   00003798 00000c 00003798 00016028  4 @STRING@__ct__11stSlipspaceFv 	st_slipspace.o 
 
@@ -1483,5 +1483,5 @@ Memory map:
                .rodata 00000000 0000024c 00012640
                  .data 00000000 000037a4 00012890
                   .bss 00000000 000001ec 00016038
-      .PPC.EMB.apuinfo 00000000 00000000 000352e0
+      .PPC.EMB.apuinfo 00000000 00000000 000352d0
                  .line          00000000 00016038

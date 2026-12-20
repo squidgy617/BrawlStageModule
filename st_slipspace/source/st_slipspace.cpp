@@ -2520,7 +2520,7 @@ bool stSlipspace::inEnemyDeleteRange(Vec2f pos)
     Vec3f center = this->m_stagePositions->m_centerPos;
     Vec2f offsets = getStgPositionOffset();
     stSlipspaceData* stageData = static_cast<stSlipspaceData*>(m_stageData);
-    return (pos.m_x < center.m_x - offsets.m_x + blastZone.m_right - stageData->enemyDeleteOffsetRight && pos.m_x > center.m_x - offsets.m_x + blastZone.m_left + stageData->enemyDeleteOffsetLeft && pos.m_y < center.m_y - offsets.m_y + blastZone.m_up && pos.m_y > center.m_y - offsets.m_y + blastZone.m_down);
+    return (pos.m_x < center.m_x - offsets.m_x + blastZone.m_right - stageData->enemyDeleteOffsetRight && pos.m_x > center.m_x - offsets.m_x + blastZone.m_left + stageData->enemyDeleteOffsetLeft && pos.m_y < center.m_y - offsets.m_y + blastZone.m_up - stageData->enemyDeleteOffsetUp && pos.m_y > center.m_y - offsets.m_y + blastZone.m_down + stageData->enemyDeleteOffsetDown);
 }
 
 int stSlipspace::getGroupEnemyCount(int groupIndex)
