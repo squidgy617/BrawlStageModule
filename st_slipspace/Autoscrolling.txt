@@ -1,0 +1,11 @@
+General rules of thumb for calculating autoscroller speeds
+
+Mushroomy Kingdom moves at a rate of about 0.25 units per frame.
+
+If you already have an animation and want to adjust it to follow this rate, do the following:
+Calculate `total units` by adding together all of the X and Y units the animation moves.
+If the animation has diagonal movement, for the diagonal movement sections, add their X and Y and multiply by `0.707` to adjust for this.
+Calculate frames needed by dividing `total units / 0.25 = desired total frames of animation`
+Then, take `current animation frames / desired total frames of animation = frame speed multiplier`
+E.g. if I want to bump a 600 frame animation to 900 frames, I divide 600 / 900 = 0.66 repeating, so I'll just round off and use 0.66 as the frame speed multiplier
+Finally, multiply `current animation frames * frame speed multiplier = final frame count of animation`, round up and put this in the framecount
