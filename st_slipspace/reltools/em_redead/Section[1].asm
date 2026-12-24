@@ -477,8 +477,8 @@ loc_buc3C4B8:
     /* 0003C500: */    lwz r12,0x18(r12)
     /* 0003C504: */    mtctr r12
     /* 0003C508: */    bctrl
-# This code makes it so if the target is forced to face the same direction as Redead
-# TODO: If we can't figure out how to force a specific subaction, make it so this forces the opponent to face the OPPOSITE direction of the ReDead, and flip the ReDead's grab animation, so he always grabs from front - looks better on most characters
+# This code makes it so if the target is forced to face the opposite direction of Redead
+# TODO: Right now, ReDead turns the player to face him. If we want to change this down the line, change the `blt diffDirection` comparison to a `bgt` instead, change diffDirection to sameDirection, and go into ReDead's animations and remove the 180 degree turn from the grab animations.
     /* XXXXXXXX: */    lwz r3, 0x60(r31)    # \ Enemy is in r31, moduleAccesser is 0x60
     /* XXXXXXXX: */    lwz r3, 0xD8(r3)     # | get enumeration start
     /* XXXXXXXX: */    lwz r3, 0xC(r3)      # | offset 0xC is the posture module
@@ -497,7 +497,7 @@ loc_buc3C4B8:
     /* XXXXXXXX: */    fmuls f0, f1, f2     # \ Multiply the LR floats of both targets - if product is negative, they're different, if product is positive, they match
     /* XXXXXXXX: */    fsubs f3, f1, f1     # | Load a value of 0 into f3
     /* XXXXXXXX: */    fcmpo cr0, f0, f3    # | Compare the product to 0
-    /* XXXXXXXX: */    bgt sameDirection    # / If products are greater than 0, don't turn the target around
+    /* XXXXXXXX: */    blt diffDirection    # / If products are less than 0, don't turn the target around
     /* XXXXXXXX: */    lwz r3, 0x60(r29)    # \ Target is in r29, moduleAccesser is 0x60
     /* XXXXXXXX: */    lwz r3, 0xD8(r3)     # | get enumeration start
     /* XXXXXXXX: */    lwz r3, 0xC(r3)      # | offset 0xC is the posture module
@@ -505,7 +505,7 @@ loc_buc3C4B8:
     /* XXXXXXXX: */    lwz r12, 0x34 (r12)  # | call reverseLR on target
     /* XXXXXXXX: */    mtctr r12            # |
     /* XXXXXXXX: */    bctrl                # /
-sameDirection:
+diffDirection:
 # This code lets us see if the target was stunned when grabbed
     /* XXXXXXXX: */    lwz r3, 0x60(r29)    # \ Target is in r29, moduleAccesser is 0x60
     /* XXXXXXXX: */    lwz r3, 0xD8(r3)     # | get enumeration start
