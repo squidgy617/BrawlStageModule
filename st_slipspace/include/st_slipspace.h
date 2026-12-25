@@ -71,6 +71,7 @@ class EnemyType
         int persistentSize;
         int maxInQueue;
         HeapType heapType;
+        int soundbankHeapLevel;
 };
 
 struct EnemyGroupItem

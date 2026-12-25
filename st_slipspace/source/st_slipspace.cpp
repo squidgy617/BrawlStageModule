@@ -355,6 +355,7 @@ void stSlipspace::update(float deltaFrame)
                     newEnemyType->persistentSize = resNodeData->m_rotation.m_y;
                     newEnemyType->loading = false;
                     newEnemyType->loaded = false;
+                    newEnemyType->soundbankHeapLevel = -1;
                     // Load module
                     emInfo* emInfo = emInfo::getInstance();
                     const char* name = NULL;
@@ -407,7 +408,13 @@ void stSlipspace::update(float deltaFrame)
                     if (stageData->soundbankDebug == true)
                     {
                         u32 groupId = emInfo->getSEId((EnemyKind)newEnemyType->enemyId);
-                        g_sndSystem->loadSoundGroup((SndGroupID)groupId, 1, true);
+                        int soundbankGroupLevel = g_sndSystem->loadSoundGroup((SndGroupID)groupId, 1, true);
+                        // Code to capture soundbank heap levels so we can clear them later
+                        // TODO: This can go away if we are able to dynamically unload soundbanks
+                        if (soundbankGroupLevel >= 0 && newEnemyType->soundbankHeapLevel < 0)
+                        {
+                            newEnemyType->soundbankHeapLevel = soundbankGroupLevel;
+                        }
                     }
                     _enemyTypes.push(newEnemyType);
                     _enemyTypeCount++;
@@ -594,6 +601,20 @@ void stSlipspace::update(float deltaFrame)
                         gfArchive* primFaceBrres;
                         this->getEnemyPac(&brres, &param, &enmCommon, &primFaceBrres, (EnemyKind)enemyToSpawn->enemyId);
                         int result = enemyManager->preloadArchive(param, brres, enmCommon, primFaceBrres, (EnemyKind)enemyToSpawn->enemyId, true, heap);
+                        // Code to capture soundbank heap levels so we can clear them later
+                        // TODO: This can go away if we are able to dynamically unload soundbanks
+                        if (result > 0)
+                        {
+                            void* entry = enemyManager->getEntryPreloadArchivePtrFromId(result);
+                            if (entry != NULL)
+                            {
+                                int soundGroupLevel = *reinterpret_cast<const int*>(static_cast<const u8*>(entry) + 0x10); // hacky way to get the m_soundGroupOffset since it's not publicly accessible
+                                if (soundGroupLevel >= 0 && enemyToSpawn->soundbankHeapLevel < 0)
+                                {
+                                    enemyToSpawn->soundbankHeapLevel = soundGroupLevel;
+                                }
+                            }
+                        }
                         if (enemyToSpawn->itemId > 0)
                         {
                             itemManager->preloadItemKindArchive((itKind)enemyToSpawn->itemId, 0, itArchive::Temp, true);
@@ -1245,6 +1266,16 @@ void stSlipspace::clearHeap() {
     for (u32 i = 0; i < NUM_ITEM_PACS; i++) {
         if (this->itemPacs[i] != NULL) {
             delete this->itemPacs[i];
+        }
+    }
+
+    // Clear enemy soundbanks from frameheap
+    // TODO: This can go away if we can dynamically unload enemy soundbanks
+    for (int i = 0; i < _enemyTypes.size(); i++)
+    {
+        if (_enemyTypes[i]->soundbankHeapLevel > -1)
+        {
+            g_sndSystem->freeGroup(_enemyTypes[i]->soundbankHeapLevel, 1);
         }
     }
 
