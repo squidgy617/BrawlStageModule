@@ -737,7 +737,7 @@ Default: 60
 	/EndDescription
 1
 
-dynamicBlastZones, cameraRangeSpawns, _, _
+dynamicBlastZones, cameraRangeSpawns, debugTargetAreas, debugSoundbanks
 Default: false, false, false, false
 	/EndDescription
 6
