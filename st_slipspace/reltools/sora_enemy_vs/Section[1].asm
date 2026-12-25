@@ -15960,7 +15960,7 @@ emInfo__getSEId:
     /* 0000F7BC: */    mflr r0
     /* 0000F7C0: */    stw r0,0x14(r1)
     /* 0000F7C4: */    stw r31,0xC(r1)
-    /* 0000F7C8: */    mr r31,r4                # soundbank ID gets loaded into r31
+    /* 0000F7C8: */    mr r31,r4                # full enemy ID gets loaded into r31
     /* 0000F7CC: */    lwz r12,0x0(r3)
     /* 0000F7D0: */    lwz r12,0xC(r12)
     /* 0000F7D4: */    mtctr r12
@@ -15970,7 +15970,7 @@ emInfo__getSEId:
     /* 0000F7E4: */    li r3,0x0
     /* 0000F7E8: */    b loc_F7FC
 loc_F7EC:
-    /* 0000F7EC: */    rlwinm r0,r31,2,22,29    # only get the actual soundbank ID, not the variant
+    /* 0000F7EC: */    rlwinm r0,r31,2,22,29    # get enemy ID without variant to look up soundbank ID
     /* 0000F7F0: */    lis r3,0x0                               [R_PPC_ADDR16_HA(41, 4, "loc_9F0")]
     /* 0000F7F4: */    addi r3,r3,0x0                           [R_PPC_ADDR16_LO(41, 4, "loc_9F0")]
     # For Slipspace, use a hook to get the variant soundbank
