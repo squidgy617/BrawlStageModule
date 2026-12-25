@@ -40,6 +40,8 @@ struct stSlipspaceData {
     int spawnTimer;
     bool dynamicBlastZones;
     bool cameraRangeSpawns;
+    bool targetAreaDebug;
+    bool soundbankDebug;
     float enemyDeleteOffsetRight;
     float enemyDeleteOffsetLeft;
     float enemyDeleteOffsetUp;

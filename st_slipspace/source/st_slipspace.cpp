@@ -404,9 +404,11 @@ void stSlipspace::update(float deltaFrame)
                         _maxFrequency = newEnemyType->frequency;
                     }
                     // Test code for loading soundbanks in advance
-                    // emInfo* emInfo = emInfo::getInstance();
-                    // u32 groupId = emInfo->getSEId((EnemyKind)newEnemyType->enemyId);
-                    // g_sndSystem->loadSoundGroup((SndGroupID)groupId, 1, true);
+                    if (stageData->soundbankDebug == true)
+                    {
+                        u32 groupId = emInfo->getSEId((EnemyKind)newEnemyType->enemyId);
+                        g_sndSystem->loadSoundGroup((SndGroupID)groupId, 1, true);
+                    }
                     _enemyTypes.push(newEnemyType);
                     _enemyTypeCount++;
                 }
@@ -485,14 +487,17 @@ void stSlipspace::update(float deltaFrame)
                 Enemy* enemy = enemyManager->getEnemyPtrFromId(_spawnedEnemyTypes[i]->enemyCreateId);
 
                 // Debug code to render enemy targeting areas
-                // emInfo* emInfo = emInfo::getInstance();
-                // int areaCount = emInfo->getAreaNum((EnemyKind)_spawnedEnemyTypes[i]->enemyType->enemyId);
-                // for(int i = 0; i < areaCount; i++)
-                // {
-                //     gfArea* area = enemy->m_moduleAccesser->getAreaModule().getAreaInstance(i);
-                //     area->debugDrawImp();
-                // }
-
+                if (stageData->targetAreaDebug == true)
+                {
+                    emInfo* emInfo = emInfo::getInstance();
+                    int areaCount = emInfo->getAreaNum((EnemyKind)_spawnedEnemyTypes[i]->enemyType->enemyId);
+                    for(int i = 0; i < areaCount; i++)
+                    {
+                        gfArea* area = enemy->m_moduleAccesser->getAreaModule().getAreaInstance(i);
+                        area->debugDrawImp();
+                    }
+                }
+                
                 Vec3f pos = soExternalValueAccesser::getPos(enemy);
                 Vec2f pos2;
                 pos2.m_x = pos.m_x;
@@ -968,20 +973,20 @@ void stSlipspace::update(float deltaFrame)
     // OSReport("Instance memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::StageInstance));
     // OSReport("ItemExtra memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::ItemExtraResource));
 
-    // Test code to check if soundbanks are all loaded
-    // if (isEnemiesInitialized)
-    // {
-    //     for (int i = 0; i < _enemyTypes.size(); i++)
-    //     {
-    //         emInfo* emInfo = emInfo::getInstance();
-    //         u32 groupId = emInfo->getSEId((EnemyKind)_enemyTypes[i]->enemyId);
-    //         bool groupLoaded = g_sndSystem->isSoundGroupLoaded((SndGroupID)groupId);
-    //         if (!groupLoaded)
-    //         {
-    //             OSReport("Soundbank %d for enemy %d not loaded! \n", groupId, _enemyTypes[i]->enemyId);
-    //         }
-    //     }
-    // }
+    // Debug code to display unloaded enemy soundbanks
+    if (isEnemiesInitialized && stageData->soundbankDebug == true)
+    {
+        for (int i = 0; i < _enemyTypes.size(); i++)
+        {
+            emInfo* emInfo = emInfo::getInstance();
+            u32 groupId = emInfo->getSEId((EnemyKind)_enemyTypes[i]->enemyId);
+            bool groupLoaded = g_sndSystem->isSoundGroupLoaded((SndGroupID)groupId);
+            if (!groupLoaded)
+            {
+                OSReport("Soundbank %d for enemy %d not loaded! \n", groupId, _enemyTypes[i]->enemyId);
+            }
+        }
+    }
 }
 void stSlipspace::createObj()
 {
