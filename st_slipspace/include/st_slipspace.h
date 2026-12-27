@@ -188,6 +188,7 @@ protected:
     grPokeTrainer* pokeTrainerGround;
     float totalDamage; // 912 (Required offset for stOperatorRuleTargetBreak!)
     u32 numTargetsHitPerPlayer[NUM_PLAYERS]; // 916 (Required offset for stOperatorRuleTargetBreak!)
+    u32 playerCoinsQueued[NUM_PLAYERS]; // Coins queued to spawn from player on respawn
 
     bool cameraStopped;
     bool cameraStoppedOut;
@@ -209,6 +210,7 @@ public:
             setupObserver(g_ftManager->m_eventManageModule.getManageId());
         }
         __memfill(&itemPacs, 0, sizeof(itemPacs));
+        __memfill(&playerCoinsQueued, 0, sizeof(playerCoinsQueued));
         enemyCommonPac = NULL;
         primFacePac = NULL;
         isItemsInitialized = false;

@@ -994,6 +994,43 @@ void stSlipspace::update(float deltaFrame)
         }
     }
 
+    // Drop coins on respawn
+    if (stageData->useSlipspaceRules)
+    {
+        // If coin mode, drop coins
+        if (_gameMode == Game_Rule_Coin)
+        {
+            for (int i = 0; i < g_ftManager->getEntryCount(); i++)
+            {
+                int entryId = g_ftManager->getEntryIdFromIndex(i);
+                ftEntry* entry = g_ftManager->m_entryManager->getEntity(entryId);
+                Fighter* fighter = g_ftManager->getFighter(entryId, -1);
+                if (fighter == NULL)
+                {
+                    continue;
+                }
+                if (fighter->m_moduleAccesser == NULL)
+                {
+                    continue;
+                }
+                soWorkManageModule& work = fighter->m_moduleAccesser->getWorkManageModule();
+                // We'll only spawn coins if they are halfway through rebirth animation, like dragoon pieces
+                int elapsedRebirthFrames = work.getInt(0x20000000);
+                int rebirthFrameDuration = work.getInt(0x20000001);
+                if (fighter->m_moduleAccesser->getStatusModule().getStatusKind() == Fighter::Status::Rebirth && playerCoinsQueued[entry->m_playerNo] > 0 && rebirthFrameDuration > 0 && elapsedRebirthFrames > rebirthFrameDuration / 2)
+                {
+                    itManager* itemManager = itManager::getInstance();
+                    Vec3f pos = g_ftManager->getFighterCenterPos(entryId, -1);
+                    Vec2f vel = Vec2f(0,1);
+                    // Drop coins that were queued on death
+                    itemManager->createMoney((char*)fighter->m_taskId, &pos, &vel, playerCoinsQueued[entry->m_playerNo], 1, 0);
+                    // Clear queue
+                    playerCoinsQueued[entry->m_playerNo] = 0;
+                }
+            }
+        }
+    }
+
     // OSReport("Instance memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::StageInstance));
     // OSReport("ItemExtra memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::ItemExtraResource));
 
@@ -2313,57 +2350,58 @@ void stSlipspace::notifyEventOnDamage(int entryId, u32 hp, soDamage* damage)
     }
     // End dynamic blast zones
 
-    if (stageData->useSlipspaceRules)
-    {
-        // If coin mode, drop coins
-        if (_gameMode == Game_Rule_Coin)
-        {
-            ftEntry* hitPlayer = g_ftManager->m_entryManager->getEntity(entryId);
-            Fighter* fighter = g_ftManager->getFighter(entryId, hitPlayer->m_activeInstanceIndex);
-            itManager* itemManager = itManager::getInstance();
-            u32 coins = hitPlayer->m_owner->getCoin();
-            if (coins > 0)
-            {
-                if (damage->m_damageAdd < coins)
-                {
-                    coins = damage->m_damageAdd;
-                }
-                hitPlayer->m_owner->addCoin(-1 * (coins));
-                // TODO: getConstantFloat is done for the if condition where there is no knockback - replicate that here?
-                // Reimplemented part from dropItemCheck
-                float unk = soValueAccesser::getConstantFloat(fighter->m_moduleAccesser, 0xd20, 0);
-                Vec2f directionalVelocity = Vec2f(0, 0);
-                Vec2f velocity = Vec2f(damage->m_140, damage->m_144);
-                double damageAngle = soDamageUtilActor::getDamageAngle(fighter->m_moduleAccesser, damage->m_reaction, damage->m_lr, damage->m_attackData.m_vector, &velocity);
-                SituationKind situation = fighter->m_moduleAccesser->getSituationModule().getKind();
-                // If grounded, prevent coins from firing directly sideways
-                if (situation == Situation_Ground)
-                {
-                    if (damageAngle == 0.0)
-                    {
-                        damageAngle = M_PI / 2;
-                    }
-                }
-                // If in the air and facing right, mirror so coins always launch away from hit
-                else if (damage->m_lr > 0.0)
-                {
-                    if (damageAngle <= M_PI)
-                    {
-                        damageAngle = M_PI - damageAngle;
-                    }
-                    else
-                    {
-                        damageAngle = (3 * M_PI) - damageAngle;
-                    }
-                }
-                Vec2f magnitude = Vec2f(damage->m_reaction * 0.01, 0);
-                magnitude.rot(&directionalVelocity, damageAngle);
-                // Vec2f::rot(damageAngle, &magnitude, &directionalVelocity);
-                Vec3f position = Vec3f(damage->m_collisionLog.m_pos.m_x, damage->m_collisionLog.m_pos.m_y, 0.0);
-                itemManager->createMoney((char*)fighter->m_taskId, &position, &directionalVelocity, coins, 1, 0);
-            }
-        }
-    }
+    // Commented out for future purposes, this code is a reimplementation of the code that generates coins in dropItemCheck. No longer used since players drop coins on rebirth instead.
+    // if (stageData->useSlipspaceRules)
+    // {
+    //     // If coin mode, drop coins
+    //     if (_gameMode == Game_Rule_Coin)
+    //     {
+    //         ftEntry* hitPlayer = g_ftManager->m_entryManager->getEntity(entryId);
+    //         Fighter* fighter = g_ftManager->getFighter(entryId, hitPlayer->m_activeInstanceIndex);
+    //         itManager* itemManager = itManager::getInstance();
+    //         u32 coins = hitPlayer->m_owner->getCoin();
+    //         if (coins > 0)
+    //         {
+    //             if (damage->m_damageAdd < coins)
+    //             {
+    //                 coins = damage->m_damageAdd;
+    //             }
+    //             hitPlayer->m_owner->addCoin(-1 * (coins));
+    //             // TODO: getConstantFloat is done for the if condition where there is no knockback - replicate that here?
+    //             // Reimplemented part from dropItemCheck
+    //             float unk = soValueAccesser::getConstantFloat(fighter->m_moduleAccesser, 0xd20, 0);
+    //             Vec2f directionalVelocity = Vec2f(0, 0);
+    //             Vec2f velocity = Vec2f(damage->m_140, damage->m_144);
+    //             double damageAngle = soDamageUtilActor::getDamageAngle(fighter->m_moduleAccesser, damage->m_reaction, damage->m_lr, damage->m_attackData.m_vector, &velocity);
+    //             SituationKind situation = fighter->m_moduleAccesser->getSituationModule().getKind();
+    //             // If grounded, prevent coins from firing directly sideways
+    //             if (situation == Situation_Ground)
+    //             {
+    //                 if (damageAngle == 0.0)
+    //                 {
+    //                     damageAngle = M_PI / 2;
+    //                 }
+    //             }
+    //             // If in the air and facing right, mirror so coins always launch away from hit
+    //             else if (damage->m_lr > 0.0)
+    //             {
+    //                 if (damageAngle <= M_PI)
+    //                 {
+    //                     damageAngle = M_PI - damageAngle;
+    //                 }
+    //                 else
+    //                 {
+    //                     damageAngle = (3 * M_PI) - damageAngle;
+    //                 }
+    //             }
+    //             Vec2f magnitude = Vec2f(damage->m_reaction * 0.01, 0);
+    //             magnitude.rot(&directionalVelocity, damageAngle);
+    //             // Vec2f::rot(damageAngle, &magnitude, &directionalVelocity);
+    //             Vec3f position = Vec3f(damage->m_collisionLog.m_pos.m_x, damage->m_collisionLog.m_pos.m_y, 0.0);
+    //             itemManager->createMoney((char*)fighter->m_taskId, &position, &directionalVelocity, coins, 1, 0);
+    //         }
+    //     }
+    // }
 }
 
 void stSlipspace::notifyEventBeat(int entryId1, int entryId2)
@@ -2433,6 +2471,8 @@ void stSlipspace::notifyEventDead(int entryId, int deadCount, Fighter::Dead::Rea
                 int removeCoins = percentOf(coins, DEATH_COIN_PERCENT);
                 // Subtract 10% of coins from player
                 defeatedPlayer->m_owner->addCoin(-1 * removeCoins);
+                // Queue coins to drop on respawn
+                playerCoinsQueued[defeatedPlayer->m_playerNo] = removeCoins;
             }
         }
     }
@@ -2738,7 +2778,7 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
                         Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
                         Vec3f pos = soExternalValueAccesser::getPos(enemy);
                         // TODO: properly calculate this vector
-                        Vec2f vec = Vec2f(0,0);
+                        Vec2f vec = Vec2f(0,0.5);
 
                         itemManager->createMoney((char*)enemy->m_taskId, &pos, &vec, enemy->getScore() / 10, 1, 0);
                     }

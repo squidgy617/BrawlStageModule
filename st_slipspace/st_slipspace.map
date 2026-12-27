@@ -466,6 +466,7 @@ Link map of _prolog
 >>> SYMBOL NOT FOUND: changeVisibleAnim__9grGimmickFUlUl
 >>> SYMBOL NOT FOUND: changeTexAnim__9grGimmickFUlUl
 >>> SYMBOL NOT FOUND: changeMatColAnim__9grGimmickFUlUl
+>>> SYMBOL NOT FOUND: getFighterCenterPos__9ftManagerFii
 >>> SYMBOL NOT FOUND: isSoundGroupLoaded__9sndSystemF10SndGroupID
 >>> SYMBOL NOT FOUND: setCameraLimitRange__7stMeleeFffff
 >>> SYMBOL NOT FOUND: resetCameraLimitRange__7stMeleeFv
@@ -473,16 +474,13 @@ Link map of _prolog
 >>> SYMBOL NOT FOUND: resetChangeScene__7stMeleeFv
 >>> SYMBOL NOT FOUND: setChangeSceneNumber__7stMeleeFl
 >>> SYMBOL NOT FOUND: addObserver__22ftOutsideEventObserverFsSc
->>> SYMBOL NOT FOUND: getCoin__7ftOwnerFv
->>> SYMBOL NOT FOUND: addCoin__7ftOwnerFi
->>> SYMBOL NOT FOUND: getConstantFloat__15soValueAccesserFP16soModuleAccesserUlUl
->>> SYMBOL NOT FOUND: getDamageAngle__17soDamageUtilActorFP16soModuleAccesserddiP5Vec2f
->>> SYMBOL NOT FOUND: rot__5Vec2fFP5Vec2ff
 >>> SYMBOL NOT FOUND: notifyEventSetDamage__22ftOutsideEventObserverFifUlbb
 >>> SYMBOL NOT FOUND: notifyEventRecover__22ftOutsideEventObserverFii
 >>> SYMBOL NOT FOUND: notifyEventOutsideDeadArea__22ftOutsideEventObserverFiQ212soGroundUtil19DeadAreaCheckResultPb
 >>> SYMBOL NOT FOUND: notifyEventAppeal__22ftOutsideEventObserverFii
 >>> SYMBOL NOT FOUND: setDeadCount__7ftOwnerFi
+>>> SYMBOL NOT FOUND: getCoin__7ftOwnerFv
+>>> SYMBOL NOT FOUND: addCoin__7ftOwnerFi
 >>> SYMBOL NOT FOUND: notifyEventChangeStart__22ftOutsideEventObserverFiii6ftKind
 >>> SYMBOL NOT FOUND: notifyEventChangeEnd__22ftOutsideEventObserverFiii6ftKind
 >>> SYMBOL NOT FOUND: notifyEventChangeAppear__22ftOutsideEventObserverFv
@@ -706,311 +704,306 @@ Link map of _prolog
   00007628 000048 00007628 00007668  4 _prolog 	rel.o 
   00007670 000048 00007670 000076b0  4 _epilog 	rel.o 
   000076b8 000004 000076b8 000076f8  4 _unresolved 	rel.o 
-  000076bc 00b120 000076bc 000076fc  1 .text 	st_slipspace.o 
+  000076bc 00b13c 000076bc 000076fc  1 .text 	st_slipspace.o 
   000076bc 000018 000076bc 000076fc  4 GXFastCallDisplayList 	st_slipspace.o 
-  000076d4 000344 000076d4 00007714  4 create__11stSlipspaceFv 	st_slipspace.o 
-  00007a18 0000bc 00007a18 00007a58  4 __dt__22ftOutsideEventObserverFv 	st_slipspace.o 
-  00007ad4 0000b8 00007ad4 00007b14  4 __dt__41soEventObserver<22ftOutsideEventObserver>Fv 	st_slipspace.o 
-  00007b8c 000008 00007b8c 00007bcc  4 loading__11stSlipspaceFv 	st_slipspace.o 
-  00007b94 002824 00007b94 00007bd4  4 update__11stSlipspaceFf 	st_slipspace.o 
-  0000a3b8 000058 0000a3b8 0000a3f8  4 __dt__9Vector<i>Fv 	st_slipspace.o 
-  0000a410 000414 0000a410 0000a450  4 createObj__11stSlipspaceFv 	st_slipspace.o 
-  0000a824 0000b0 0000a824 0000a864  4 createItemPac__11stSlipspaceFUl 	st_slipspace.o 
-  0000a8d4 000150 0000a8d4 0000a914  4 createEnemyPac__11stSlipspaceFUl 	st_slipspace.o 
-  0000aa24 000324 0000aa24 0000aa64  4 getItemPac__11stSlipspaceFPP9gfArchivePP9gfArchive6itKindiPP9gfArchivePP21itCustomizerInterface 	st_slipspace.o 
-  0000ad48 000058 0000ad48 0000ad88  4 getEnemyArchive__11stSlipspaceFi 	st_slipspace.o 
-  0000ada0 000528 0000ada0 0000ade0  4 getEnemyPac__11stSlipspaceFPP9gfArchivePP9gfArchivePP9gfArchivePP9gfArchive6emKind 	st_slipspace.o 
-  0000b2c8 000010 0000b2c8 0000b308  4 notifyEventInfoGo__11stSlipspaceFv 	st_slipspace.o 
-  0000b2d8 000010 0000b2d8 0000b318  4 notifyEventInfoReady__11stSlipspaceFv 	st_slipspace.o 
-  0000b2e8 0000a4 0000b2e8 0000b328  4 applySeed__11stSlipspaceFv 	st_slipspace.o 
-  0000b38c 000708 0000b38c 0000b3cc  4 clearHeap__11stSlipspaceFv 	st_slipspace.o 
-  0000ba94 000004 0000ba94 0000bad4  4 patchInstructions__11stSlipspaceFv 	st_slipspace.o 
-  0000ba98 0012d0 0000ba98 0000bad8  4 createObjAshiba__11stSlipspaceFii 	st_slipspace.o 
-  0000cd68 00014c 0000cd68 0000cda8  4 createObjTarget__11stSlipspaceFiP5Vec2fP5Vec3fiii 	st_slipspace.o 
-  0000ceb4 00016c 0000ceb4 0000cef4  4 createObjDisk__11stSlipspaceFiP5Vec2ffffiii 	st_slipspace.o 
-  0000d020 0001d8 0000d020 0000d060  4 createObjPlatform__11stSlipspaceFiP5Vec2fffii 	st_slipspace.o 
-  0000d1f8 0000fc 0000d1f8 0000d238  4 createObjTourObject__11stSlipspaceFii 	st_slipspace.o 
-  0000d2f4 0001cc 0000d2f4 0000d334  4 createObjBreak__11stSlipspaceFiP5Vec2ffiiff 	st_slipspace.o 
-  0000d4c0 000194 0000d4c0 0000d500  4 createObjLand__11stSlipspaceFiP5Vec2ffiiff 	st_slipspace.o 
-  0000d654 0000d0 0000d654 0000d694  4 createObjElevator__11stSlipspaceFiP5Vec2fP5Vec2fiiff 	st_slipspace.o 
-  0000d724 0000f8 0000d724 0000d764  4 createObjPunchSlider__11stSlipspaceFiiiffffff 	st_slipspace.o 
-  0000d81c 00016c 0000d81c 0000d85c  4 createObjSpring__11stSlipspaceFiiP5Vec2ffP5Vec2ffi 	st_slipspace.o 
-  0000d988 0000ec 0000d988 0000d9c8  4 createObjCannon__11stSlipspaceFiP5Vec2ffffibbf 	st_slipspace.o 
-  0000da74 000138 0000da74 0000dab4  4 createObjLadder__11stSlipspaceFiP5Vec2fibb 	st_slipspace.o 
-  0000dbac 0000c8 0000dbac 0000dbec  4 createObjCatapult__11stSlipspaceFiffifff 	st_slipspace.o 
-  0000dc74 000340 0000dc74 0000dcb4  4 createObjWarpZone__11stSlipspaceFiP5Vec2fffP5Vec2fifP5Vec2fUcbii 	st_slipspace.o 
-  0000dfb4 00024c 0000dfb4 0000dff4  4 createTriggerHitPointEffect__11stSlipspaceFP5Vec2fP5Vec2ffsifP5Vec3fii 	st_slipspace.o 
-  0000e200 000244 0000e200 0000e240  4 createTriggerConveyor__11stSlipspaceFP5Vec2fP5Vec2ffbifP5Vec3fii 	st_slipspace.o 
-  0000e444 000228 0000e444 0000e484  4 createTriggerWater__11stSlipspaceFP5Vec2fP5Vec2ffbifP5Vec3fii 	st_slipspace.o 
-  0000e66c 00024c 0000e66c 0000e6ac  4 createTriggerWind__11stSlipspaceFP5Vec2fP5Vec2fffifP5Vec3fii 	st_slipspace.o 
-  0000e8b8 000154 0000e8b8 0000e8f8  4 putItem__11stSlipspaceFiUliP5Vec2fi 	st_slipspace.o 
-  0000ea0c 000558 0000ea0c 0000ea4c  4 putEnemy__11stSlipspaceFP9EnemyTypeiP5Vec2fiiP12EnemySpawnerQ25Heaps8HeapType 	st_slipspace.o 
-  0000ef64 000070 0000ef64 0000efa4  4 push__18soArrayList<Ul,32>FRCUl 	st_slipspace.o 
-  0000efd4 000010 0000efd4 0000f014  4 size__18soArrayList<Ul,32>CFv 	st_slipspace.o 
-  0000efe4 000008 0000efe4 0000f024  4 isBamperVector__11stSlipspaceFv 	st_slipspace.o 
-  0000efec 00000c 0000efec 0000f02c  4 getFinalTechniqColor__11stSlipspaceFv 	st_slipspace.o 
-  0000eff8 000270 0000eff8 0000f038  4 notifyEventOnDamage__11stSlipspaceFiUlP8soDamage 	st_slipspace.o 
-  0000f268 000148 0000f268 0000f2a8  4 notifyEventBeat__11stSlipspaceFii 	st_slipspace.o 
-  0000f3b0 000184 0000f3b0 0000f3f0  4 notifyEventDead__11stSlipspaceFiiQ37Fighter4Dead6Reasoni 	st_slipspace.o 
-  0000f534 000044 0000f534 0000f574  4 percentOf__11stSlipspaceFii 	st_slipspace.o 
-  0000f578 000080 0000f578 0000f5b8  4 notifyEventSuicide__11stSlipspaceFi 	st_slipspace.o 
-  0000f5f8 000054 0000f5f8 0000f638  4 getSpawnedEnemy__11stSlipspaceFi 	st_slipspace.o 
-  0000f64c 000094 0000f64c 0000f68c  4 getEnemyGroup__11stSlipspaceFi 	st_slipspace.o 
-  0000f6e0 000054 0000f6e0 0000f720  4 getEnemyTypeByIndex__11stSlipspaceFi 	st_slipspace.o 
-  0000f734 000078 0000f734 0000f774  4 getEnemyGroupItem__11stSlipspaceFP10EnemyGroupi 	st_slipspace.o 
-  0000f7ac 000060 0000f7ac 0000f7ec  4 isEnemyInGroup__11stSlipspaceFP10EnemyGroupi 	st_slipspace.o 
-  0000f80c 000164 0000f80c 0000f84c  4 getTourObject__11stSlipspaceFi 	st_slipspace.o 
-  0000f970 0000e0 0000f970 0000f9b0  4 findOrCreateTourObject__11stSlipspaceFi 	st_slipspace.o 
-  0000fa50 0000dc 0000fa50 0000fa90  4 inBlastZone__11stSlipspaceF5Vec2f 	st_slipspace.o 
-  0000fb2c 0000dc 0000fb2c 0000fb6c  4 inCameraRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
-  0000fc08 000100 0000fc08 0000fc48  4 inEnemyDeleteRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
-  0000fd08 000040 0000fd08 0000fd48  4 getGroupEnemyCount__11stSlipspaceFi 	st_slipspace.o 
-  0000fd48 00008c 0000fd48 0000fd88  4 canSpawnEnemyInGroup__11stSlipspaceFi 	st_slipspace.o 
-  0000fdd4 00010c 0000fdd4 0000fe14  4 getRandomEnemy__11stSlipspaceFv 	st_slipspace.o 
-  0000fee0 000578 0000fee0 0000ff20  4 getDestroyBossParamCommon__11stSlipspaceFUlii 	st_slipspace.o 
-  00010458 000038 00010458 00010498  4 erase__18soArrayList<Ul,32>Fl 	st_slipspace.o 
-  00010490 00007c 00010490 000104d0  4 at__18soArrayList<Ul,32>Fl 	st_slipspace.o 
-  0001050c 000008 0001050c 0001054c  4 capacity__18soArrayList<Ul,32>CFv 	st_slipspace.o 
-  00010514 000034 00010514 00010554  4 isEmpty__16soArrayFixed<Ul>CFv 	st_slipspace.o 
-  00010548 000614 00010548 00010588  4 getFighterReStartPos__11stSlipspaceFP5Vec3fi 	st_slipspace.o 
-  00010b5c 000064 00010b5c 00010b9c  4 __dt__25Vector<15RespawnerStruct>Fv 	st_slipspace.o 
-  00010bc0 000004 00010bc0 00010c00  4 __ct__15RespawnerStructFv 	st_slipspace.o 
-  00010bc4 000140 00010bc4 00010c04  4 processFixCamera__11stSlipspaceFv 	st_slipspace.o 
-  00010d04 0000a0 00010d04 00010d44  4 getStgPositionOffset__11stSlipspaceFv 	st_slipspace.o 
-  00010da4 0002d4 00010da4 00010de4  4 moveCamera__11stSlipspaceFv 	st_slipspace.o 
-  00011078 00004c 00011078 000110b8  4 addCameraFrames__11stSlipspaceFi 	st_slipspace.o 
-  000110c4 0000b8 000110c4 00011104  4 getKirifudaPos__11stSlipspaceFP5Vec3fi 	st_slipspace.o 
-  0001117c 0000c8 0001117c 000111bc  4 loadEnemyModule__11stSlipspaceFPcQ25Heaps8HeapType 	st_slipspace.o 
-  00011244 00005c 00011244 00011284  4 unloadEnemyModule__11stSlipspaceFP8gfModule 	st_slipspace.o 
-  000112a0 00002c 000112a0 000112e0  4 isEnemyModuleOverrideEnabled__11stSlipspaceF6emKind 	st_slipspace.o 
-  000112cc 0000a8 000112cc 0001130c  4 getEnemyFrequencyOverride__11stSlipspaceFP9EnemyType 	st_slipspace.o 
-  00011374 000120 00011374 000113b4  4 isEnemyAllowedToQueue__11stSlipspaceFP9EnemyType 	st_slipspace.o 
-  00011494 0000b8 00011494 000114d4  4 isEnemyAllowedToSpawn__11stSlipspaceFP9EnemyType 	st_slipspace.o 
-  0001154c 000004 0001154c 0001158c  4 addObserver__41soEventObserver<22ftOutsideEventObserver>FsSc 	st_slipspace.o 
-  00011550 000194 00011550 00011590  4 getArrayIndex__18soArrayList<Ul,32>CFl 	st_slipspace.o 
-  000116e4 000118 000116e4 00011724  4 insertSub__18soArrayList<Ul,32>Fll 	st_slipspace.o 
-  000117fc 0001b4 000117fc 0001183c  4 eraseSub__18soArrayList<Ul,32>Fl 	st_slipspace.o 
-  000119b0 000104 000119b0 000119f0  4 __dt__11stSlipspaceFv 	st_slipspace.o 
-  00011ab4 000008 00011ab4 00011af4  4 getWind2ndOnlyData__7stMeleeFv 	st_slipspace.o 
-  00011abc 000008 00011abc 00011afc  4 isReStartSamePoint__7stMeleeFv 	st_slipspace.o 
-  00011ac4 000008 00011ac4 00011b04  4 getPokeTrainerPointNum__5StageFv 	st_slipspace.o 
-  00011acc 000004 00011acc 00011b0c  4 getPokeTrainerPointData__5StageFPii 	st_slipspace.o 
-  00011ad0 00000c 00011ad0 00011b10  4 getPokeTrainerPositionZ__5StageFv 	st_slipspace.o 
-  00011adc 000008 00011adc 00011b1c  4 getPokeTrainerDrawLayer__5StageFv 	st_slipspace.o 
-  00011ae4 000008 00011ae4 00011b24  4 isAdventureStage__5StageFv 	st_slipspace.o 
-  00011aec 000008 00011aec 00011b2c  4 getAIRange__5StageFv 	st_slipspace.o 
-  00011af4 000008 00011af4 00011b34  4 getDefaultLightSetIndex__5StageFv 	st_slipspace.o 
-  00011afc 00001c 00011afc 00011b3c  4 getScrollDir__5StageFP5Vec3f 	st_slipspace.o 
-  00011b18 000004 00011b18 00011b58  4 appearanceFighterLocal__5StageFv 	st_slipspace.o 
-  00011b1c 000008 00011b1c 00011b5c  4 getBgmID__5StageCFv 	st_slipspace.o 
-  00011b24 000008 00011b24 00011b64  4 getBgmID__5StageFv 	st_slipspace.o 
-  00011b2c 000008 00011b2c 00011b6c  4 getNowStepBgmID__5StageFv 	st_slipspace.o 
-  00011b34 000008 00011b34 00011b74  4 getBgmOptionID__5StageFv 	st_slipspace.o 
-  00011b3c 000008 00011b3c 00011b7c  4 isBgmChange__5StageFv 	st_slipspace.o 
-  00011b44 000014 00011b44 00011b84  4 getBgmChangeID__5StageFPUlPf 	st_slipspace.o 
-  00011b58 000010 00011b58 00011b98  4 setBgmChange__5StageFfbUl 	st_slipspace.o 
-  00011b68 00000c 00011b68 00011ba8  4 getBgmVolume__5StageFv 	st_slipspace.o 
-  00011b74 00000c 00011b74 00011bb4  4 getBgmPlayOffsetFrame__5StageFv 	st_slipspace.o 
-  00011b80 000008 00011b80 00011bc0  4 isNextStepBgmEqualNowStepBgmFromFlag__5StageFv 	st_slipspace.o 
-  00011b88 000008 00011b88 00011bc8  4 setFrameRuleTime__5StageFf 	st_slipspace.o 
-  00011b90 000008 00011b90 00011bd0  4 getFrameRuleTime__5StageFv 	st_slipspace.o 
-  00011b98 000004 00011b98 00011bd8  4 notifyTimmingGameStart__5StageFv 	st_slipspace.o 
-  00011b9c 000008 00011b9c 00011bdc  4 isCameraLocked__5StageFv 	st_slipspace.o 
-  00011ba4 000008 00011ba4 00011be4  4 isBossBattleMode__5StageFv 	st_slipspace.o 
-  00011bac 000008 00011bac 00011bec  4 isSimpleBossBattleMode__5StageFv 	st_slipspace.o 
-  00011bb4 000008 00011bb4 00011bf4  4 helperStarWarp__5StageFv 	st_slipspace.o 
-  00011bbc 000008 00011bbc 00011bfc  4 initializeFighterAttackRatio__5StageFv 	st_slipspace.o 
-  00011bc4 000004 00011bc4 00011c04  4 startFighterEvent__5StageFv 	st_slipspace.o 
-  00011bc8 0001ac 00011bc8 00011c08  4 shiftFreeArrayIndex__18soArrayList<Ul,32>Fl 	st_slipspace.o 
-  00011d74 000010 00011d74 00011db4  4 isFull__18soArrayList<Ul,32>CFv 	st_slipspace.o 
-  00011d84 0002b4 00011d84 00011dc4  4 __sinit_\st_slipspace_cpp 	st_slipspace.o 
-  00012038 000058 00012038 00012078  4 __dt__22Vector<P11EnemyModule>Fv 	st_slipspace.o 
-  00012090 000058 00012090 000120d0  4 __dt__18Vector<P8EnemyPac>Fv 	st_slipspace.o 
-  000120e8 000058 000120e8 00012128  4 __dt__19Vector<P9TourState>Fv 	st_slipspace.o 
-  00012140 000058 00012140 00012180  4 __dt__23Vector<P12grTourObject>Fv 	st_slipspace.o 
-  00012198 000058 00012198 000121d8  4 __dt__23Vector<P12RespawnPoint>Fv 	st_slipspace.o 
-  000121f0 000058 000121f0 00012230  4 __dt__25Vector<P14SlipspaceEnemy>Fv 	st_slipspace.o 
-  00012248 000058 00012248 00012288  4 __dt__21Vector<P10EnemyGroup>Fv 	st_slipspace.o 
-  000122a0 000058 000122a0 000122e0  4 __dt__19Vector<P9EnemyType>Fv 	st_slipspace.o 
-  000122f8 000058 000122f8 00012338  4 __dt__10Vector<Ul>Fv 	st_slipspace.o 
-  00012350 000058 00012350 00012390  4 __dt__23Vector<P12EnemySpawner>Fv 	st_slipspace.o 
-  000123a8 000058 000123a8 000123e8  4 __dt__23Vector<P12SpawnerGroup>Fv 	st_slipspace.o 
-  00012400 000074 00012400 00012440  4 __dt__33stClassInfoImpl<56,11stSlipspace>Fv 	st_slipspace.o 
-  00012474 000344 00012474 000124b4  4 create__33stClassInfoImpl<56,11stSlipspace>Fv 	st_slipspace.o 
-  000127b8 000004 000127b8 000127f8  4 preload__33stClassInfoImpl<56,11stSlipspace>Fv 	st_slipspace.o 
-  000127bc 000008 000127bc 000127fc  4 @472@notifyEventSuicide__11stSlipspaceFi 	st_slipspace.o 
-  000127c4 000008 000127c4 00012804  4 @472@notifyEventBeat__11stSlipspaceFii 	st_slipspace.o 
-  000127cc 000008 000127cc 0001280c  4 @472@notifyEventDead__11stSlipspaceFiiQ37Fighter4Dead6Reasoni 	st_slipspace.o 
-  000127d4 000008 000127d4 00012814  4 @472@notifyEventOnDamage__11stSlipspaceFiUlP8soDamage 	st_slipspace.o 
-  000127dc 000070 000127dc 0001281c  1 .text 	global_destructor_chain.o 
-  000127dc 00001c 000127dc 0001281c  4 __register_global_object 	global_destructor_chain.o 
-  000127f8 000054 000127f8 00012838  4 __destroy_global_chain 	global_destructor_chain.o 
+  000076d4 000354 000076d4 00007714  4 create__11stSlipspaceFv 	st_slipspace.o 
+  00007a28 0000bc 00007a28 00007a68  4 __dt__22ftOutsideEventObserverFv 	st_slipspace.o 
+  00007ae4 0000b8 00007ae4 00007b24  4 __dt__41soEventObserver<22ftOutsideEventObserver>Fv 	st_slipspace.o 
+  00007b9c 000008 00007b9c 00007bdc  4 loading__11stSlipspaceFv 	st_slipspace.o 
+  00007ba4 0029f0 00007ba4 00007be4  4 update__11stSlipspaceFf 	st_slipspace.o 
+  0000a594 000058 0000a594 0000a5d4  4 __dt__9Vector<i>Fv 	st_slipspace.o 
+  0000a5ec 000414 0000a5ec 0000a62c  4 createObj__11stSlipspaceFv 	st_slipspace.o 
+  0000aa00 0000b0 0000aa00 0000aa40  4 createItemPac__11stSlipspaceFUl 	st_slipspace.o 
+  0000aab0 000150 0000aab0 0000aaf0  4 createEnemyPac__11stSlipspaceFUl 	st_slipspace.o 
+  0000ac00 000324 0000ac00 0000ac40  4 getItemPac__11stSlipspaceFPP9gfArchivePP9gfArchive6itKindiPP9gfArchivePP21itCustomizerInterface 	st_slipspace.o 
+  0000af24 000058 0000af24 0000af64  4 getEnemyArchive__11stSlipspaceFi 	st_slipspace.o 
+  0000af7c 000528 0000af7c 0000afbc  4 getEnemyPac__11stSlipspaceFPP9gfArchivePP9gfArchivePP9gfArchivePP9gfArchive6emKind 	st_slipspace.o 
+  0000b4a4 000010 0000b4a4 0000b4e4  4 notifyEventInfoGo__11stSlipspaceFv 	st_slipspace.o 
+  0000b4b4 000010 0000b4b4 0000b4f4  4 notifyEventInfoReady__11stSlipspaceFv 	st_slipspace.o 
+  0000b4c4 0000a4 0000b4c4 0000b504  4 applySeed__11stSlipspaceFv 	st_slipspace.o 
+  0000b568 000708 0000b568 0000b5a8  4 clearHeap__11stSlipspaceFv 	st_slipspace.o 
+  0000bc70 000004 0000bc70 0000bcb0  4 patchInstructions__11stSlipspaceFv 	st_slipspace.o 
+  0000bc74 0012d0 0000bc74 0000bcb4  4 createObjAshiba__11stSlipspaceFii 	st_slipspace.o 
+  0000cf44 00014c 0000cf44 0000cf84  4 createObjTarget__11stSlipspaceFiP5Vec2fP5Vec3fiii 	st_slipspace.o 
+  0000d090 00016c 0000d090 0000d0d0  4 createObjDisk__11stSlipspaceFiP5Vec2ffffiii 	st_slipspace.o 
+  0000d1fc 0001d8 0000d1fc 0000d23c  4 createObjPlatform__11stSlipspaceFiP5Vec2fffii 	st_slipspace.o 
+  0000d3d4 0000fc 0000d3d4 0000d414  4 createObjTourObject__11stSlipspaceFii 	st_slipspace.o 
+  0000d4d0 0001cc 0000d4d0 0000d510  4 createObjBreak__11stSlipspaceFiP5Vec2ffiiff 	st_slipspace.o 
+  0000d69c 000194 0000d69c 0000d6dc  4 createObjLand__11stSlipspaceFiP5Vec2ffiiff 	st_slipspace.o 
+  0000d830 0000d0 0000d830 0000d870  4 createObjElevator__11stSlipspaceFiP5Vec2fP5Vec2fiiff 	st_slipspace.o 
+  0000d900 0000f8 0000d900 0000d940  4 createObjPunchSlider__11stSlipspaceFiiiffffff 	st_slipspace.o 
+  0000d9f8 00016c 0000d9f8 0000da38  4 createObjSpring__11stSlipspaceFiiP5Vec2ffP5Vec2ffi 	st_slipspace.o 
+  0000db64 0000ec 0000db64 0000dba4  4 createObjCannon__11stSlipspaceFiP5Vec2ffffibbf 	st_slipspace.o 
+  0000dc50 000138 0000dc50 0000dc90  4 createObjLadder__11stSlipspaceFiP5Vec2fibb 	st_slipspace.o 
+  0000dd88 0000c8 0000dd88 0000ddc8  4 createObjCatapult__11stSlipspaceFiffifff 	st_slipspace.o 
+  0000de50 000340 0000de50 0000de90  4 createObjWarpZone__11stSlipspaceFiP5Vec2fffP5Vec2fifP5Vec2fUcbii 	st_slipspace.o 
+  0000e190 00024c 0000e190 0000e1d0  4 createTriggerHitPointEffect__11stSlipspaceFP5Vec2fP5Vec2ffsifP5Vec3fii 	st_slipspace.o 
+  0000e3dc 000244 0000e3dc 0000e41c  4 createTriggerConveyor__11stSlipspaceFP5Vec2fP5Vec2ffbifP5Vec3fii 	st_slipspace.o 
+  0000e620 000228 0000e620 0000e660  4 createTriggerWater__11stSlipspaceFP5Vec2fP5Vec2ffbifP5Vec3fii 	st_slipspace.o 
+  0000e848 00024c 0000e848 0000e888  4 createTriggerWind__11stSlipspaceFP5Vec2fP5Vec2fffifP5Vec3fii 	st_slipspace.o 
+  0000ea94 000154 0000ea94 0000ead4  4 putItem__11stSlipspaceFiUliP5Vec2fi 	st_slipspace.o 
+  0000ebe8 000558 0000ebe8 0000ec28  4 putEnemy__11stSlipspaceFP9EnemyTypeiP5Vec2fiiP12EnemySpawnerQ25Heaps8HeapType 	st_slipspace.o 
+  0000f140 000070 0000f140 0000f180  4 push__18soArrayList<Ul,32>FRCUl 	st_slipspace.o 
+  0000f1b0 000010 0000f1b0 0000f1f0  4 size__18soArrayList<Ul,32>CFv 	st_slipspace.o 
+  0000f1c0 000008 0000f1c0 0000f200  4 isBamperVector__11stSlipspaceFv 	st_slipspace.o 
+  0000f1c8 00000c 0000f1c8 0000f208  4 getFinalTechniqColor__11stSlipspaceFv 	st_slipspace.o 
+  0000f1d4 00008c 0000f1d4 0000f214  4 notifyEventOnDamage__11stSlipspaceFiUlP8soDamage 	st_slipspace.o 
+  0000f260 000148 0000f260 0000f2a0  4 notifyEventBeat__11stSlipspaceFii 	st_slipspace.o 
+  0000f3a8 000194 0000f3a8 0000f3e8  4 notifyEventDead__11stSlipspaceFiiQ37Fighter4Dead6Reasoni 	st_slipspace.o 
+  0000f53c 000044 0000f53c 0000f57c  4 percentOf__11stSlipspaceFii 	st_slipspace.o 
+  0000f580 000080 0000f580 0000f5c0  4 notifyEventSuicide__11stSlipspaceFi 	st_slipspace.o 
+  0000f600 000054 0000f600 0000f640  4 getSpawnedEnemy__11stSlipspaceFi 	st_slipspace.o 
+  0000f654 000094 0000f654 0000f694  4 getEnemyGroup__11stSlipspaceFi 	st_slipspace.o 
+  0000f6e8 000054 0000f6e8 0000f728  4 getEnemyTypeByIndex__11stSlipspaceFi 	st_slipspace.o 
+  0000f73c 000078 0000f73c 0000f77c  4 getEnemyGroupItem__11stSlipspaceFP10EnemyGroupi 	st_slipspace.o 
+  0000f7b4 000060 0000f7b4 0000f7f4  4 isEnemyInGroup__11stSlipspaceFP10EnemyGroupi 	st_slipspace.o 
+  0000f814 000164 0000f814 0000f854  4 getTourObject__11stSlipspaceFi 	st_slipspace.o 
+  0000f978 0000e0 0000f978 0000f9b8  4 findOrCreateTourObject__11stSlipspaceFi 	st_slipspace.o 
+  0000fa58 0000dc 0000fa58 0000fa98  4 inBlastZone__11stSlipspaceF5Vec2f 	st_slipspace.o 
+  0000fb34 0000dc 0000fb34 0000fb74  4 inCameraRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
+  0000fc10 000100 0000fc10 0000fc50  4 inEnemyDeleteRange__11stSlipspaceF5Vec2f 	st_slipspace.o 
+  0000fd10 000040 0000fd10 0000fd50  4 getGroupEnemyCount__11stSlipspaceFi 	st_slipspace.o 
+  0000fd50 00008c 0000fd50 0000fd90  4 canSpawnEnemyInGroup__11stSlipspaceFi 	st_slipspace.o 
+  0000fddc 00010c 0000fddc 0000fe1c  4 getRandomEnemy__11stSlipspaceFv 	st_slipspace.o 
+  0000fee8 00057c 0000fee8 0000ff28  4 getDestroyBossParamCommon__11stSlipspaceFUlii 	st_slipspace.o 
+  00010464 000038 00010464 000104a4  4 erase__18soArrayList<Ul,32>Fl 	st_slipspace.o 
+  0001049c 00007c 0001049c 000104dc  4 at__18soArrayList<Ul,32>Fl 	st_slipspace.o 
+  00010518 000008 00010518 00010558  4 capacity__18soArrayList<Ul,32>CFv 	st_slipspace.o 
+  00010520 000034 00010520 00010560  4 isEmpty__16soArrayFixed<Ul>CFv 	st_slipspace.o 
+  00010554 000614 00010554 00010594  4 getFighterReStartPos__11stSlipspaceFP5Vec3fi 	st_slipspace.o 
+  00010b68 000064 00010b68 00010ba8  4 __dt__25Vector<15RespawnerStruct>Fv 	st_slipspace.o 
+  00010bcc 000004 00010bcc 00010c0c  4 __ct__15RespawnerStructFv 	st_slipspace.o 
+  00010bd0 000140 00010bd0 00010c10  4 processFixCamera__11stSlipspaceFv 	st_slipspace.o 
+  00010d10 0000a0 00010d10 00010d50  4 getStgPositionOffset__11stSlipspaceFv 	st_slipspace.o 
+  00010db0 0002d4 00010db0 00010df0  4 moveCamera__11stSlipspaceFv 	st_slipspace.o 
+  00011084 00004c 00011084 000110c4  4 addCameraFrames__11stSlipspaceFi 	st_slipspace.o 
+  000110d0 0000b8 000110d0 00011110  4 getKirifudaPos__11stSlipspaceFP5Vec3fi 	st_slipspace.o 
+  00011188 0000c8 00011188 000111c8  4 loadEnemyModule__11stSlipspaceFPcQ25Heaps8HeapType 	st_slipspace.o 
+  00011250 00005c 00011250 00011290  4 unloadEnemyModule__11stSlipspaceFP8gfModule 	st_slipspace.o 
+  000112ac 00002c 000112ac 000112ec  4 isEnemyModuleOverrideEnabled__11stSlipspaceF6emKind 	st_slipspace.o 
+  000112d8 0000a8 000112d8 00011318  4 getEnemyFrequencyOverride__11stSlipspaceFP9EnemyType 	st_slipspace.o 
+  00011380 000120 00011380 000113c0  4 isEnemyAllowedToQueue__11stSlipspaceFP9EnemyType 	st_slipspace.o 
+  000114a0 0000b8 000114a0 000114e0  4 isEnemyAllowedToSpawn__11stSlipspaceFP9EnemyType 	st_slipspace.o 
+  00011558 000004 00011558 00011598  4 addObserver__41soEventObserver<22ftOutsideEventObserver>FsSc 	st_slipspace.o 
+  0001155c 000194 0001155c 0001159c  4 getArrayIndex__18soArrayList<Ul,32>CFl 	st_slipspace.o 
+  000116f0 000118 000116f0 00011730  4 insertSub__18soArrayList<Ul,32>Fll 	st_slipspace.o 
+  00011808 0001b4 00011808 00011848  4 eraseSub__18soArrayList<Ul,32>Fl 	st_slipspace.o 
+  000119bc 000104 000119bc 000119fc  4 __dt__11stSlipspaceFv 	st_slipspace.o 
+  00011ac0 000008 00011ac0 00011b00  4 getWind2ndOnlyData__7stMeleeFv 	st_slipspace.o 
+  00011ac8 000008 00011ac8 00011b08  4 isReStartSamePoint__7stMeleeFv 	st_slipspace.o 
+  00011ad0 000008 00011ad0 00011b10  4 getPokeTrainerPointNum__5StageFv 	st_slipspace.o 
+  00011ad8 000004 00011ad8 00011b18  4 getPokeTrainerPointData__5StageFPii 	st_slipspace.o 
+  00011adc 00000c 00011adc 00011b1c  4 getPokeTrainerPositionZ__5StageFv 	st_slipspace.o 
+  00011ae8 000008 00011ae8 00011b28  4 getPokeTrainerDrawLayer__5StageFv 	st_slipspace.o 
+  00011af0 000008 00011af0 00011b30  4 isAdventureStage__5StageFv 	st_slipspace.o 
+  00011af8 000008 00011af8 00011b38  4 getAIRange__5StageFv 	st_slipspace.o 
+  00011b00 000008 00011b00 00011b40  4 getDefaultLightSetIndex__5StageFv 	st_slipspace.o 
+  00011b08 00001c 00011b08 00011b48  4 getScrollDir__5StageFP5Vec3f 	st_slipspace.o 
+  00011b24 000004 00011b24 00011b64  4 appearanceFighterLocal__5StageFv 	st_slipspace.o 
+  00011b28 000008 00011b28 00011b68  4 getBgmID__5StageCFv 	st_slipspace.o 
+  00011b30 000008 00011b30 00011b70  4 getBgmID__5StageFv 	st_slipspace.o 
+  00011b38 000008 00011b38 00011b78  4 getNowStepBgmID__5StageFv 	st_slipspace.o 
+  00011b40 000008 00011b40 00011b80  4 getBgmOptionID__5StageFv 	st_slipspace.o 
+  00011b48 000008 00011b48 00011b88  4 isBgmChange__5StageFv 	st_slipspace.o 
+  00011b50 000014 00011b50 00011b90  4 getBgmChangeID__5StageFPUlPf 	st_slipspace.o 
+  00011b64 000010 00011b64 00011ba4  4 setBgmChange__5StageFfbUl 	st_slipspace.o 
+  00011b74 00000c 00011b74 00011bb4  4 getBgmVolume__5StageFv 	st_slipspace.o 
+  00011b80 00000c 00011b80 00011bc0  4 getBgmPlayOffsetFrame__5StageFv 	st_slipspace.o 
+  00011b8c 000008 00011b8c 00011bcc  4 isNextStepBgmEqualNowStepBgmFromFlag__5StageFv 	st_slipspace.o 
+  00011b94 000008 00011b94 00011bd4  4 setFrameRuleTime__5StageFf 	st_slipspace.o 
+  00011b9c 000008 00011b9c 00011bdc  4 getFrameRuleTime__5StageFv 	st_slipspace.o 
+  00011ba4 000004 00011ba4 00011be4  4 notifyTimmingGameStart__5StageFv 	st_slipspace.o 
+  00011ba8 000008 00011ba8 00011be8  4 isCameraLocked__5StageFv 	st_slipspace.o 
+  00011bb0 000008 00011bb0 00011bf0  4 isBossBattleMode__5StageFv 	st_slipspace.o 
+  00011bb8 000008 00011bb8 00011bf8  4 isSimpleBossBattleMode__5StageFv 	st_slipspace.o 
+  00011bc0 000008 00011bc0 00011c00  4 helperStarWarp__5StageFv 	st_slipspace.o 
+  00011bc8 000008 00011bc8 00011c08  4 initializeFighterAttackRatio__5StageFv 	st_slipspace.o 
+  00011bd0 000004 00011bd0 00011c10  4 startFighterEvent__5StageFv 	st_slipspace.o 
+  00011bd4 0001ac 00011bd4 00011c14  4 shiftFreeArrayIndex__18soArrayList<Ul,32>Fl 	st_slipspace.o 
+  00011d80 000010 00011d80 00011dc0  4 isFull__18soArrayList<Ul,32>CFv 	st_slipspace.o 
+  00011d90 0002b4 00011d90 00011dd0  4 __sinit_\st_slipspace_cpp 	st_slipspace.o 
+  00012044 000058 00012044 00012084  4 __dt__22Vector<P11EnemyModule>Fv 	st_slipspace.o 
+  0001209c 000058 0001209c 000120dc  4 __dt__18Vector<P8EnemyPac>Fv 	st_slipspace.o 
+  000120f4 000058 000120f4 00012134  4 __dt__19Vector<P9TourState>Fv 	st_slipspace.o 
+  0001214c 000058 0001214c 0001218c  4 __dt__23Vector<P12grTourObject>Fv 	st_slipspace.o 
+  000121a4 000058 000121a4 000121e4  4 __dt__23Vector<P12RespawnPoint>Fv 	st_slipspace.o 
+  000121fc 000058 000121fc 0001223c  4 __dt__25Vector<P14SlipspaceEnemy>Fv 	st_slipspace.o 
+  00012254 000058 00012254 00012294  4 __dt__21Vector<P10EnemyGroup>Fv 	st_slipspace.o 
+  000122ac 000058 000122ac 000122ec  4 __dt__19Vector<P9EnemyType>Fv 	st_slipspace.o 
+  00012304 000058 00012304 00012344  4 __dt__10Vector<Ul>Fv 	st_slipspace.o 
+  0001235c 000058 0001235c 0001239c  4 __dt__23Vector<P12EnemySpawner>Fv 	st_slipspace.o 
+  000123b4 000058 000123b4 000123f4  4 __dt__23Vector<P12SpawnerGroup>Fv 	st_slipspace.o 
+  0001240c 000074 0001240c 0001244c  4 __dt__33stClassInfoImpl<56,11stSlipspace>Fv 	st_slipspace.o 
+  00012480 000354 00012480 000124c0  4 create__33stClassInfoImpl<56,11stSlipspace>Fv 	st_slipspace.o 
+  000127d4 000004 000127d4 00012814  4 preload__33stClassInfoImpl<56,11stSlipspace>Fv 	st_slipspace.o 
+  000127d8 000008 000127d8 00012818  4 @472@notifyEventSuicide__11stSlipspaceFi 	st_slipspace.o 
+  000127e0 000008 000127e0 00012820  4 @472@notifyEventBeat__11stSlipspaceFii 	st_slipspace.o 
+  000127e8 000008 000127e8 00012828  4 @472@notifyEventDead__11stSlipspaceFiiQ37Fighter4Dead6Reasoni 	st_slipspace.o 
+  000127f0 000008 000127f0 00012830  4 @472@notifyEventOnDamage__11stSlipspaceFiUlP8soDamage 	st_slipspace.o 
+  000127f8 000070 000127f8 00012838  1 .text 	global_destructor_chain.o 
+  000127f8 00001c 000127f8 00012838  4 __register_global_object 	global_destructor_chain.o 
+  00012814 000054 00012814 00012854  4 __destroy_global_chain 	global_destructor_chain.o 
 
 
 .ctors section layout
   Starting        Virtual  File
   address  Size   address  offset
   ---------------------------------
-  00000000 000000 00000000 0001288c  1 .ctors$00 	Linker Generated Symbol File 
-  00000000 000000 00000000 0001288c  4 _ctors 	Linker Generated Symbol File 
-  00000000 000004 00000000 0001288c  1 .ctors 	st_slipspace.o 
-  00000004 000004 00000004 00012890  1 .ctors$99 	Linker Generated Symbol File 
-  00000004 000004 00000004 00012890  4 _ctors$99 	Linker Generated Symbol File 
+  00000000 000000 00000000 000128a8  1 .ctors$00 	Linker Generated Symbol File 
+  00000000 000000 00000000 000128a8  4 _ctors 	Linker Generated Symbol File 
+  00000000 000004 00000000 000128a8  1 .ctors 	st_slipspace.o 
+  00000004 000004 00000004 000128ac  1 .ctors$99 	Linker Generated Symbol File 
+  00000004 000004 00000004 000128ac  4 _ctors$99 	Linker Generated Symbol File 
 
 
 .dtors section layout
   Starting        Virtual  File
   address  Size   address  offset
   ---------------------------------
-  00000000 000000 00000000 00012894  1 .dtors$00 	Linker Generated Symbol File 
-  00000000 000000 00000000 00012894  4 _dtors 	Linker Generated Symbol File 
-  00000000 000004 00000000 00012894  1 .dtors$10 	global_destructor_chain.o 
-  00000000 000004 00000000 00012894  4 __destroy_global_chain_reference 	global_destructor_chain.o 
-  00000004 000004 00000004 00012898  1 .dtors$10 	Linker Generated Symbol File 
-  00000004 000004 00000004 00012898  4 __destroy_global_chain_reference 	Linker Generated Symbol File 
-  00000008 000004 00000008 0001289c  1 .dtors$99 	Linker Generated Symbol File 
-  00000008 000004 00000008 0001289c  4 _dtors$99 	Linker Generated Symbol File 
+  00000000 000000 00000000 000128b0  1 .dtors$00 	Linker Generated Symbol File 
+  00000000 000000 00000000 000128b0  4 _dtors 	Linker Generated Symbol File 
+  00000000 000004 00000000 000128b0  1 .dtors$10 	global_destructor_chain.o 
+  00000000 000004 00000000 000128b0  4 __destroy_global_chain_reference 	global_destructor_chain.o 
+  00000004 000004 00000004 000128b4  1 .dtors$10 	Linker Generated Symbol File 
+  00000004 000004 00000004 000128b4  4 __destroy_global_chain_reference 	Linker Generated Symbol File 
+  00000008 000004 00000008 000128b8  1 .dtors$99 	Linker Generated Symbol File 
+  00000008 000004 00000008 000128b8  4 _dtors$99 	Linker Generated Symbol File 
 
 
 .rodata section layout
   Starting        Virtual  File
   address  Size   address  offset
   ---------------------------------
-  00000000 000008 00000000 000128a0  1 .rodata 	gr_adventure_background.o 
-  00000000 000001 00000000 000128a0  4 nullptr 	gr_adventure_background.o 
-  00000004 000004 00000004 000128a4  4 @2264 	gr_adventure_background.o 
-  00000008 00000c 00000008 000128a8  1 .rodata 	gr_adventure2.o 
-  00000008 000001 00000008 000128a8  4 nullptr 	gr_adventure2.o 
-  0000000c 000004 0000000c 000128ac  4 @10111 	gr_adventure2.o 
-  00000010 000004 00000010 000128b0  4 @10237 	gr_adventure2.o 
-  00000014 000004 00000018 000128b8  8 *fill*
-  00000018 000010 00000018 000128b8  1 .rodata 	gr_area.o 
-  00000018 000001 00000018 000128b8  4 nullptr 	gr_area.o 
-  0000001c 000004 0000001c 000128bc  4 @15140 	gr_area.o 
-  00000020 000004 00000020 000128c0  4 @15141 	gr_area.o 
-  00000024 000004 00000024 000128c4  4 @15215 	gr_area.o 
-  00000028 000070 00000028 000128c8  1 .rodata 	gr_barrel_cannon.o 
-  00000028 000000 00000028 000128c8    ...rodata.0 (entry of .rodata) 	gr_barrel_cannon.o 
-  00000028 000001 00000028 000128c8  4 nullptr 	gr_barrel_cannon.o 
-  0000002c 000004 0000002c 000128cc  4 @14797 	gr_barrel_cannon.o 
-  00000030 000004 00000030 000128d0  4 @14823 	gr_barrel_cannon.o 
-  00000038 000008 00000038 000128d8  8 @14960 	gr_barrel_cannon.o 
-  00000040 000004 00000040 000128e0  4 @14961 	gr_barrel_cannon.o 
-  00000044 000004 00000044 000128e4  4 @14963 	gr_barrel_cannon.o 
-  00000048 000004 00000048 000128e8  4 @14964 	gr_barrel_cannon.o 
-  00000050 000008 00000050 000128f0  8 @14967 	gr_barrel_cannon.o 
-  00000058 000008 00000058 000128f8  8 @14968 	gr_barrel_cannon.o 
-  00000060 000004 00000060 00012900  4 @14969 	gr_barrel_cannon.o 
-  00000068 000008 00000068 00012908  8 @15115 	gr_barrel_cannon.o 
-  00000070 000004 00000070 00012910  4 @15116 	gr_barrel_cannon.o 
-  00000078 000008 00000078 00012918  8 @15119 	gr_barrel_cannon.o 
-  00000080 000008 00000080 00012920  8 @15219 	gr_barrel_cannon.o 
-  00000088 00000c 00000088 00012928  4 @15245 	gr_barrel_cannon.o 
-  00000094 000004 00000094 00012934  4 @15357 	gr_barrel_cannon.o 
-  00000098 00001c 00000098 00012938  1 .rodata 	gr_catapult.o 
-  00000098 000000 00000098 00012938    ...rodata.0 (entry of .rodata) 	gr_catapult.o 
-  00000098 000001 00000098 00012938  4 nullptr 	gr_catapult.o 
-  0000009c 000004 0000009c 0001293c  4 @10299 	gr_catapult.o 
-  000000a0 000004 000000a0 00012940  4 @10336 	gr_catapult.o 
-  000000a4 000004 000000a4 00012944  4 @10337 	gr_catapult.o 
-  000000a8 000004 000000a8 00012948  4 @10338 	gr_catapult.o 
-  000000ac 000004 000000ac 0001294c  4 @10339 	gr_catapult.o 
-  000000b0 000004 000000b0 00012950  4 @10340 	gr_catapult.o 
-  000000b4 000004 000000b8 00012958  8 *fill*
-  000000b8 000038 000000b8 00012958  1 .rodata 	gr_elevator.o 
-  000000b8 000000 000000b8 00012958    ...rodata.0 (entry of .rodata) 	gr_elevator.o 
-  000000b8 000001 000000b8 00012958  4 nullptr 	gr_elevator.o 
-  000000bc 000004 000000bc 0001295c  4 @14234 	gr_elevator.o 
-  000000c0 000008 000000c0 00012960  8 @14321 	gr_elevator.o 
-  000000c8 000008 000000c8 00012968  8 @14374 	gr_elevator.o 
-  000000d0 000008 000000d0 00012970  8 @14375 	gr_elevator.o 
-  000000d8 000008 000000d8 00012978  8 @14442 	gr_elevator.o 
-  000000e0 000008 000000e0 00012980  8 @14470 	gr_elevator.o 
-  000000e8 000008 000000e8 00012988  8 @14471 	gr_elevator.o 
-  000000f0 000001 000000f0 00012990  1 .rodata 	gr_final.o 
-  000000f0 000001 000000f0 00012990  4 nullptr 	gr_final.o 
-  000000f1 000007 000000f8 00012998  8 *fill*
-  000000f8 000008 000000f8 00012998  1 .rodata 	gr_item.o 
-  000000f8 000001 000000f8 00012998  4 nullptr 	gr_item.o 
-  000000fc 000004 000000fc 0001299c  4 @10979 	gr_item.o 
-  00000100 000010 00000100 000129a0  1 .rodata 	gr_ladder.o 
-  00000100 000001 00000100 000129a0  4 nullptr 	gr_ladder.o 
-  00000104 000004 00000104 000129a4  4 @14150 	gr_ladder.o 
-  00000108 000004 00000108 000129a8  4 @14151 	gr_ladder.o 
-  0000010c 000004 0000010c 000129ac  4 @14187 	gr_ladder.o 
-  00000110 000008 00000110 000129b0  1 .rodata 	gr_motion_path.o 
-  00000110 000001 00000110 000129b0  4 nullptr 	gr_motion_path.o 
-  00000114 000004 00000114 000129b4  4 @10178 	gr_motion_path.o 
-  00000118 000020 00000118 000129b8  1 .rodata 	gr_platform.o 
-  00000118 000000 00000118 000129b8    ...rodata.0 (entry of .rodata) 	gr_platform.o 
-  00000118 000001 00000118 000129b8  4 nullptr 	gr_platform.o 
-  0000011c 000004 0000011c 000129bc  4 @11210 	gr_platform.o 
-  00000120 000004 00000120 000129c0  4 @11211 	gr_platform.o 
-  00000124 000004 00000124 000129c4  4 @11322 	gr_platform.o 
-  00000128 000004 00000128 000129c8  4 @11411 	gr_platform.o 
-  0000012c 000004 0000012c 000129cc  4 @11462 	gr_platform.o 
-  00000130 000004 00000130 000129d0  4 @11516 	gr_platform.o 
-  00000134 000004 00000134 000129d4  4 @11576 	gr_platform.o 
-  00000138 000010 00000138 000129d8  1 .rodata 	gr_punch_slider.o 
-  00000138 000001 00000138 000129d8  4 nullptr 	gr_punch_slider.o 
-  0000013c 000004 0000013c 000129dc  4 @10339 	gr_punch_slider.o 
-  00000140 000004 00000140 000129e0  4 @10340 	gr_punch_slider.o 
-  00000144 000004 00000144 000129e4  4 @10394 	gr_punch_slider.o 
-  00000148 000014 00000148 000129e8  1 .rodata 	gr_spring.o 
-  00000148 000001 00000148 000129e8  4 nullptr 	gr_spring.o 
-  0000014c 000004 0000014c 000129ec  4 @14146 	gr_spring.o 
-  00000150 000008 00000150 000129f0  8 @14197 	gr_spring.o 
-  00000158 000004 00000158 000129f8  4 @14227 	gr_spring.o 
-  0000015c 000004 00000160 00012a00  8 *fill*
-  00000160 00000c 00000160 00012a00  1 .rodata 	gr_targetsmash_disk.o 
-  00000160 000001 00000160 00012a00  4 nullptr 	gr_targetsmash_disk.o 
-  00000164 000004 00000164 00012a04  4 @10891 	gr_targetsmash_disk.o 
-  00000168 000004 00000168 00012a08  4 @10907 	gr_targetsmash_disk.o 
-  0000016c 000004 00000170 00012a10  8 *fill*
-  00000170 000018 00000170 00012a10  1 .rodata 	gr_targetsmash_target.o 
-  00000170 000001 00000170 00012a10  4 nullptr 	gr_targetsmash_target.o 
-  00000174 000004 00000174 00012a14  4 @10965 	gr_targetsmash_target.o 
-  00000178 000004 00000178 00012a18  4 @10966 	gr_targetsmash_target.o 
-  0000017c 000004 0000017c 00012a1c  4 @10989 	gr_targetsmash_target.o 
-  00000180 000004 00000180 00012a20  4 @11000 	gr_targetsmash_target.o 
-  00000184 000004 00000184 00012a24  4 @11060 	gr_targetsmash_target.o 
-  00000188 000001 00000188 00012a28  1 .rodata 	gr_tour_object.o 
-  00000188 000001 00000188 00012a28  4 nullptr 	gr_tour_object.o 
-  00000189 000007 00000190 00012a30  8 *fill*
-  00000190 00000c 00000190 00012a30  1 .rodata 	gr_warpzone.o 
-  00000190 000001 00000190 00012a30  4 nullptr 	gr_warpzone.o 
-  00000194 000004 00000194 00012a34  4 @10892 	gr_warpzone.o 
-  00000198 000004 00000198 00012a38  4 @10977 	gr_warpzone.o 
-  0000019c 000004 000001a0 00012a40  8 *fill*
-  000001a0 000001 000001a0 00012a40  1 .rodata 	rel.o 
-  000001a0 000001 000001a0 00012a40  4 nullptr 	rel.o 
-  000001a1 000007 000001a8 00012a48  8 *fill*
-  000001a8 0000a4 000001a8 00012a48  1 .rodata 	st_slipspace.o 
-  000001a8 000000 000001a8 00012a48    ...rodata.0 (entry of .rodata) 	st_slipspace.o 
-  000001a8 000001 000001a8 00012a48  4 nullptr 	st_slipspace.o 
-  000001ac 000004 000001ac 00012a4c  4 @17053 	st_slipspace.o 
-  000001b0 000004 000001b0 00012a50  4 @19112 	st_slipspace.o 
-  000001b4 000004 000001b4 00012a54  4 @19113 	st_slipspace.o 
-  000001b8 000008 000001b8 00012a58  8 @19140 	st_slipspace.o 
-  000001c0 000004 000001c0 00012a60  4 @19383 	st_slipspace.o 
-  000001c4 000004 000001c4 00012a64  4 @21171 	st_slipspace.o 
-  000001c8 000008 000001c8 00012a68  8 @21418 	st_slipspace.o 
-  000001d0 000014 000001d0 00012a70  4 @21578 	st_slipspace.o 
-  000001e8 000008 000001e8 00012a88  8 @21632 	st_slipspace.o 
-  000001f0 000004 000001f0 00012a90  4 @21745 	st_slipspace.o 
-  000001f4 000004 000001f4 00012a94  4 @21769 	st_slipspace.o 
-  000001f8 000008 000001f8 00012a98  8 @21826 	st_slipspace.o 
-  00000200 000008 00000200 00012aa0  8 @21827 	st_slipspace.o 
-  00000208 000008 00000208 00012aa8  8 @21828 	st_slipspace.o 
-  00000210 000008 00000210 00012ab0  8 @21829 	st_slipspace.o 
-  00000218 000008 00000218 00012ab8  8 @21830 	st_slipspace.o 
-  00000220 000008 00000220 00012ac0  8 @21835 	st_slipspace.o 
-  00000228 000004 00000228 00012ac8  4 @22635 	st_slipspace.o 
-  0000022c 000004 0000022c 00012acc  4 @22636 	st_slipspace.o 
-  00000230 000004 00000230 00012ad0  4 @22637 	st_slipspace.o 
-  00000238 000008 00000238 00012ad8  8 @22914 	st_slipspace.o 
-  00000240 000008 00000240 00012ae0  8 @23102 	st_slipspace.o 
-  00000248 000004 00000248 00012ae8  4 @23149 	st_slipspace.o 
+  00000000 000008 00000000 000128c0  1 .rodata 	gr_adventure_background.o 
+  00000000 000001 00000000 000128c0  4 nullptr 	gr_adventure_background.o 
+  00000004 000004 00000004 000128c4  4 @2264 	gr_adventure_background.o 
+  00000008 00000c 00000008 000128c8  1 .rodata 	gr_adventure2.o 
+  00000008 000001 00000008 000128c8  4 nullptr 	gr_adventure2.o 
+  0000000c 000004 0000000c 000128cc  4 @10111 	gr_adventure2.o 
+  00000010 000004 00000010 000128d0  4 @10237 	gr_adventure2.o 
+  00000014 000004 00000018 000128d8  8 *fill*
+  00000018 000010 00000018 000128d8  1 .rodata 	gr_area.o 
+  00000018 000001 00000018 000128d8  4 nullptr 	gr_area.o 
+  0000001c 000004 0000001c 000128dc  4 @15140 	gr_area.o 
+  00000020 000004 00000020 000128e0  4 @15141 	gr_area.o 
+  00000024 000004 00000024 000128e4  4 @15215 	gr_area.o 
+  00000028 000070 00000028 000128e8  1 .rodata 	gr_barrel_cannon.o 
+  00000028 000000 00000028 000128e8    ...rodata.0 (entry of .rodata) 	gr_barrel_cannon.o 
+  00000028 000001 00000028 000128e8  4 nullptr 	gr_barrel_cannon.o 
+  0000002c 000004 0000002c 000128ec  4 @14797 	gr_barrel_cannon.o 
+  00000030 000004 00000030 000128f0  4 @14823 	gr_barrel_cannon.o 
+  00000038 000008 00000038 000128f8  8 @14960 	gr_barrel_cannon.o 
+  00000040 000004 00000040 00012900  4 @14961 	gr_barrel_cannon.o 
+  00000044 000004 00000044 00012904  4 @14963 	gr_barrel_cannon.o 
+  00000048 000004 00000048 00012908  4 @14964 	gr_barrel_cannon.o 
+  00000050 000008 00000050 00012910  8 @14967 	gr_barrel_cannon.o 
+  00000058 000008 00000058 00012918  8 @14968 	gr_barrel_cannon.o 
+  00000060 000004 00000060 00012920  4 @14969 	gr_barrel_cannon.o 
+  00000068 000008 00000068 00012928  8 @15115 	gr_barrel_cannon.o 
+  00000070 000004 00000070 00012930  4 @15116 	gr_barrel_cannon.o 
+  00000078 000008 00000078 00012938  8 @15119 	gr_barrel_cannon.o 
+  00000080 000008 00000080 00012940  8 @15219 	gr_barrel_cannon.o 
+  00000088 00000c 00000088 00012948  4 @15245 	gr_barrel_cannon.o 
+  00000094 000004 00000094 00012954  4 @15357 	gr_barrel_cannon.o 
+  00000098 00001c 00000098 00012958  1 .rodata 	gr_catapult.o 
+  00000098 000000 00000098 00012958    ...rodata.0 (entry of .rodata) 	gr_catapult.o 
+  00000098 000001 00000098 00012958  4 nullptr 	gr_catapult.o 
+  0000009c 000004 0000009c 0001295c  4 @10299 	gr_catapult.o 
+  000000a0 000004 000000a0 00012960  4 @10336 	gr_catapult.o 
+  000000a4 000004 000000a4 00012964  4 @10337 	gr_catapult.o 
+  000000a8 000004 000000a8 00012968  4 @10338 	gr_catapult.o 
+  000000ac 000004 000000ac 0001296c  4 @10339 	gr_catapult.o 
+  000000b0 000004 000000b0 00012970  4 @10340 	gr_catapult.o 
+  000000b4 000004 000000b8 00012978  8 *fill*
+  000000b8 000038 000000b8 00012978  1 .rodata 	gr_elevator.o 
+  000000b8 000000 000000b8 00012978    ...rodata.0 (entry of .rodata) 	gr_elevator.o 
+  000000b8 000001 000000b8 00012978  4 nullptr 	gr_elevator.o 
+  000000bc 000004 000000bc 0001297c  4 @14234 	gr_elevator.o 
+  000000c0 000008 000000c0 00012980  8 @14321 	gr_elevator.o 
+  000000c8 000008 000000c8 00012988  8 @14374 	gr_elevator.o 
+  000000d0 000008 000000d0 00012990  8 @14375 	gr_elevator.o 
+  000000d8 000008 000000d8 00012998  8 @14442 	gr_elevator.o 
+  000000e0 000008 000000e0 000129a0  8 @14470 	gr_elevator.o 
+  000000e8 000008 000000e8 000129a8  8 @14471 	gr_elevator.o 
+  000000f0 000001 000000f0 000129b0  1 .rodata 	gr_final.o 
+  000000f0 000001 000000f0 000129b0  4 nullptr 	gr_final.o 
+  000000f1 000007 000000f8 000129b8  8 *fill*
+  000000f8 000008 000000f8 000129b8  1 .rodata 	gr_item.o 
+  000000f8 000001 000000f8 000129b8  4 nullptr 	gr_item.o 
+  000000fc 000004 000000fc 000129bc  4 @10979 	gr_item.o 
+  00000100 000010 00000100 000129c0  1 .rodata 	gr_ladder.o 
+  00000100 000001 00000100 000129c0  4 nullptr 	gr_ladder.o 
+  00000104 000004 00000104 000129c4  4 @14150 	gr_ladder.o 
+  00000108 000004 00000108 000129c8  4 @14151 	gr_ladder.o 
+  0000010c 000004 0000010c 000129cc  4 @14187 	gr_ladder.o 
+  00000110 000008 00000110 000129d0  1 .rodata 	gr_motion_path.o 
+  00000110 000001 00000110 000129d0  4 nullptr 	gr_motion_path.o 
+  00000114 000004 00000114 000129d4  4 @10178 	gr_motion_path.o 
+  00000118 000020 00000118 000129d8  1 .rodata 	gr_platform.o 
+  00000118 000000 00000118 000129d8    ...rodata.0 (entry of .rodata) 	gr_platform.o 
+  00000118 000001 00000118 000129d8  4 nullptr 	gr_platform.o 
+  0000011c 000004 0000011c 000129dc  4 @11210 	gr_platform.o 
+  00000120 000004 00000120 000129e0  4 @11211 	gr_platform.o 
+  00000124 000004 00000124 000129e4  4 @11322 	gr_platform.o 
+  00000128 000004 00000128 000129e8  4 @11411 	gr_platform.o 
+  0000012c 000004 0000012c 000129ec  4 @11462 	gr_platform.o 
+  00000130 000004 00000130 000129f0  4 @11516 	gr_platform.o 
+  00000134 000004 00000134 000129f4  4 @11576 	gr_platform.o 
+  00000138 000010 00000138 000129f8  1 .rodata 	gr_punch_slider.o 
+  00000138 000001 00000138 000129f8  4 nullptr 	gr_punch_slider.o 
+  0000013c 000004 0000013c 000129fc  4 @10339 	gr_punch_slider.o 
+  00000140 000004 00000140 00012a00  4 @10340 	gr_punch_slider.o 
+  00000144 000004 00000144 00012a04  4 @10394 	gr_punch_slider.o 
+  00000148 000014 00000148 00012a08  1 .rodata 	gr_spring.o 
+  00000148 000001 00000148 00012a08  4 nullptr 	gr_spring.o 
+  0000014c 000004 0000014c 00012a0c  4 @14146 	gr_spring.o 
+  00000150 000008 00000150 00012a10  8 @14197 	gr_spring.o 
+  00000158 000004 00000158 00012a18  4 @14227 	gr_spring.o 
+  0000015c 000004 00000160 00012a20  8 *fill*
+  00000160 00000c 00000160 00012a20  1 .rodata 	gr_targetsmash_disk.o 
+  00000160 000001 00000160 00012a20  4 nullptr 	gr_targetsmash_disk.o 
+  00000164 000004 00000164 00012a24  4 @10891 	gr_targetsmash_disk.o 
+  00000168 000004 00000168 00012a28  4 @10907 	gr_targetsmash_disk.o 
+  0000016c 000004 00000170 00012a30  8 *fill*
+  00000170 000018 00000170 00012a30  1 .rodata 	gr_targetsmash_target.o 
+  00000170 000001 00000170 00012a30  4 nullptr 	gr_targetsmash_target.o 
+  00000174 000004 00000174 00012a34  4 @10965 	gr_targetsmash_target.o 
+  00000178 000004 00000178 00012a38  4 @10966 	gr_targetsmash_target.o 
+  0000017c 000004 0000017c 00012a3c  4 @10989 	gr_targetsmash_target.o 
+  00000180 000004 00000180 00012a40  4 @11000 	gr_targetsmash_target.o 
+  00000184 000004 00000184 00012a44  4 @11060 	gr_targetsmash_target.o 
+  00000188 000001 00000188 00012a48  1 .rodata 	gr_tour_object.o 
+  00000188 000001 00000188 00012a48  4 nullptr 	gr_tour_object.o 
+  00000189 000007 00000190 00012a50  8 *fill*
+  00000190 00000c 00000190 00012a50  1 .rodata 	gr_warpzone.o 
+  00000190 000001 00000190 00012a50  4 nullptr 	gr_warpzone.o 
+  00000194 000004 00000194 00012a54  4 @10892 	gr_warpzone.o 
+  00000198 000004 00000198 00012a58  4 @10977 	gr_warpzone.o 
+  0000019c 000004 000001a0 00012a60  8 *fill*
+  000001a0 000001 000001a0 00012a60  1 .rodata 	rel.o 
+  000001a0 000001 000001a0 00012a60  4 nullptr 	rel.o 
+  000001a1 000007 000001a8 00012a68  8 *fill*
+  000001a8 000084 000001a8 00012a68  1 .rodata 	st_slipspace.o 
+  000001a8 000000 000001a8 00012a68    ...rodata.0 (entry of .rodata) 	st_slipspace.o 
+  000001a8 000001 000001a8 00012a68  4 nullptr 	st_slipspace.o 
+  000001ac 000004 000001ac 00012a6c  4 @17053 	st_slipspace.o 
+  000001b0 000004 000001b0 00012a70  4 @19158 	st_slipspace.o 
+  000001b4 000004 000001b4 00012a74  4 @19159 	st_slipspace.o 
+  000001b8 000004 000001b8 00012a78  4 @19182 	st_slipspace.o 
+  000001c0 000008 000001c0 00012a80  8 @19187 	st_slipspace.o 
+  000001c8 000004 000001c8 00012a88  4 @21218 	st_slipspace.o 
+  000001d0 000008 000001d0 00012a90  8 @21465 	st_slipspace.o 
+  000001d8 000014 000001d8 00012a98  4 @21625 	st_slipspace.o 
+  000001f0 000008 000001f0 00012ab0  8 @21679 	st_slipspace.o 
+  000001f8 000004 000001f8 00012ab8  4 @21792 	st_slipspace.o 
+  000001fc 000004 000001fc 00012abc  4 @21816 	st_slipspace.o 
+  00000200 000004 00000200 00012ac0  4 @22637 	st_slipspace.o 
+  00000204 000004 00000204 00012ac4  4 @22638 	st_slipspace.o 
+  00000208 000004 00000208 00012ac8  4 @22639 	st_slipspace.o 
+  00000210 000008 00000210 00012ad0  8 @22644 	st_slipspace.o 
+  00000218 000008 00000218 00012ad8  8 @22917 	st_slipspace.o 
+  00000220 000008 00000220 00012ae0  8 @23105 	st_slipspace.o 
+  00000228 000004 00000228 00012ae8  4 @23152 	st_slipspace.o 
 
 
 .data section layout
@@ -1329,106 +1322,106 @@ Link map of _prolog
   00002e6c 000004 00002e6c 0001595c  4 DIFFICULTY_GFX 	st_slipspace.o 
   00002e70 000004 00002e70 00015960  4 _difficulty 	st_slipspace.o 
   00002e74 000004 00002e74 00015964  4 _lastUsedSpawnerIndex 	st_slipspace.o 
-  00002e78 000006 00002e78 00015968  4 @19114 	st_slipspace.o 
-  00002e80 000008 00002e80 00015970  8 @19115 	st_slipspace.o 
-  00002e88 00000f 00002e88 00015978  4 @19116 	st_slipspace.o 
-  00002e98 00000d 00002e98 00015988  4 @19117 	st_slipspace.o 
-  00002ea8 000010 00002ea8 00015998  8 @19118 	st_slipspace.o 
-  00002eb8 00000d 00002eb8 000159a8  4 @19119 	st_slipspace.o 
-  00002ec8 00000d 00002ec8 000159b8  4 @19120 	st_slipspace.o 
-  00002ed8 000011 00002ed8 000159c8  4 @19121 	st_slipspace.o 
-  00002eec 00000a 00002eec 000159dc  4 @19122 	st_slipspace.o 
-  00002ef8 00000a 00002ef8 000159e8  4 @19123 	st_slipspace.o 
-  00002f04 00000e 00002f04 000159f4  4 @19124 	st_slipspace.o 
-  00002f14 00000c 00002f14 00015a04  4 @19125 	st_slipspace.o 
-  00002f20 000005 00002f20 00015a10  4 @19126 	st_slipspace.o 
-  00002f28 000016 00002f28 00015a18  4 @19127 	st_slipspace.o 
-  00002f40 000013 00002f40 00015a30  4 @19128 	st_slipspace.o 
-  00002f54 00000d 00002f54 00015a44  4 @19129 	st_slipspace.o 
-  00002f68 000010 00002f68 00015a58  8 @19130 	st_slipspace.o 
-  00002f78 000014 00002f78 00015a68  4 @19131 	st_slipspace.o 
-  00002f8c 00003a 00002f8c 00015a7c  4 @19132 	st_slipspace.o 
-  00002fc8 000009 00002fc8 00015ab8  4 @19133 	st_slipspace.o 
-  00002fd4 00000c 00002fd4 00015ac4  4 @19134 	st_slipspace.o 
-  00002fe0 000004 00002fe0 00015ad0  4 @19135 	st_slipspace.o 
-  00002fe8 000028 00002fe8 00015ad8  8 @19136 	st_slipspace.o 
-  00003010 00000e 00003010 00015b00  4 @19234 	st_slipspace.o 
-  00003020 000001 00003020 00015b10  4 @21062 	st_slipspace.o 
-  00003024 000014 00003024 00015b14  4 @21063 	st_slipspace.o 
-  00003038 000008 00003038 00015b28  8 @21064 	st_slipspace.o 
-  00003040 000006 00003040 00015b30  4 @21065 	st_slipspace.o 
-  00003048 00000a 00003048 00015b38  4 @21066 	st_slipspace.o 
-  00003058 000008 00003058 00015b48  8 @21067 	st_slipspace.o 
-  00003060 000008 00003060 00015b50  8 @21068 	st_slipspace.o 
-  00003068 000008 00003068 00015b58  8 @21069 	st_slipspace.o 
-  00003070 000008 00003070 00015b60  8 @21070 	st_slipspace.o 
-  00003078 00000a 00003078 00015b68  4 @21071 	st_slipspace.o 
-  00003084 000006 00003084 00015b74  4 @21072 	st_slipspace.o 
-  0000308c 000007 0000308c 00015b7c  4 @21073 	st_slipspace.o 
-  00003094 00000a 00003094 00015b84  4 @21074 	st_slipspace.o 
-  000030a0 000007 000030a0 00015b90  4 @21075 	st_slipspace.o 
-  000030a8 000006 000030a8 00015b98  4 @21076 	st_slipspace.o 
-  000030b0 00000b 000030b0 00015ba0  4 @21077 	st_slipspace.o 
-  000030c0 000010 000030c0 00015bb0  8 @21078 	st_slipspace.o 
-  000030d0 00000d 000030d0 00015bc0  4 @21079 	st_slipspace.o 
-  000030e0 000010 000030e0 00015bd0  8 @21080 	st_slipspace.o 
-  000030f0 00000d 000030f0 00015be0  4 @21081 	st_slipspace.o 
-  00003100 000010 00003100 00015bf0  8 @21082 	st_slipspace.o 
-  00003110 00000d 00003110 00015c00  4 @21083 	st_slipspace.o 
-  00003120 000014 00003120 00015c10  4 @21124 	st_slipspace.o 
-  00003134 000012 00003134 00015c24  4 @21144 	st_slipspace.o 
-  00003148 00000b 00003148 00015c38  4 @21170 	st_slipspace.o 
-  00003154 00000d 00003154 00015c44  4 @21188 	st_slipspace.o 
-  00003168 000008 00003168 00015c58  8 @21210 	st_slipspace.o 
-  00003170 000014 00003170 00015c60  4 @21245 	st_slipspace.o 
-  00003184 00000e 00003184 00015c74  4 @21266 	st_slipspace.o 
-  00003194 000009 00003194 00015c84  4 @21285 	st_slipspace.o 
-  000031a0 000018 000031a0 00015c90  8 @21309 	st_slipspace.o 
-  000031b8 000009 000031b8 00015ca8  4 @21329 	st_slipspace.o 
-  000031c4 00000b 000031c4 00015cb4  4 @21347 	st_slipspace.o 
-  000031d0 00000b 000031d0 00015cc0  4 @21383 	st_slipspace.o 
-  000031dc 000015 000031dc 00015ccc  4 @21419 	st_slipspace.o 
-  000031f4 000013 000031f4 00015ce4  4 @21455 	st_slipspace.o 
-  00003208 00000c 00003208 00015cf8  4 @21490 	st_slipspace.o 
-  00003214 00000b 00003214 00015d04  4 @21525 	st_slipspace.o 
-  00003220 000009 00003220 00015d10  4 @21559 	st_slipspace.o 
-  0000322c 000007 0000322c 00015d1c  4 @21560 	st_slipspace.o 
-  00003234 00000d 00003234 00015d24  4 @21744 	st_slipspace.o 
-  00003248 000030 00003248 00015d38  8 @21746 	st_slipspace.o 
-  00003278 000024 00003278 00015d68  4 @22638 	st_slipspace.o 
-  0000329c 00002b 0000329c 00015d8c  4 @23385 	st_slipspace.o 
-  000032c8 000014 000032c8 00015db8  4 @23386 	st_slipspace.o 
+  00002e78 000006 00002e78 00015968  4 @19160 	st_slipspace.o 
+  00002e80 000008 00002e80 00015970  8 @19161 	st_slipspace.o 
+  00002e88 00000f 00002e88 00015978  4 @19162 	st_slipspace.o 
+  00002e98 00000d 00002e98 00015988  4 @19163 	st_slipspace.o 
+  00002ea8 000010 00002ea8 00015998  8 @19164 	st_slipspace.o 
+  00002eb8 00000d 00002eb8 000159a8  4 @19165 	st_slipspace.o 
+  00002ec8 00000d 00002ec8 000159b8  4 @19166 	st_slipspace.o 
+  00002ed8 000011 00002ed8 000159c8  4 @19167 	st_slipspace.o 
+  00002eec 00000a 00002eec 000159dc  4 @19168 	st_slipspace.o 
+  00002ef8 00000a 00002ef8 000159e8  4 @19169 	st_slipspace.o 
+  00002f04 00000e 00002f04 000159f4  4 @19170 	st_slipspace.o 
+  00002f14 00000c 00002f14 00015a04  4 @19171 	st_slipspace.o 
+  00002f20 000005 00002f20 00015a10  4 @19172 	st_slipspace.o 
+  00002f28 000016 00002f28 00015a18  4 @19173 	st_slipspace.o 
+  00002f40 000013 00002f40 00015a30  4 @19174 	st_slipspace.o 
+  00002f54 00000d 00002f54 00015a44  4 @19175 	st_slipspace.o 
+  00002f68 000010 00002f68 00015a58  8 @19176 	st_slipspace.o 
+  00002f78 000014 00002f78 00015a68  4 @19177 	st_slipspace.o 
+  00002f8c 00003a 00002f8c 00015a7c  4 @19178 	st_slipspace.o 
+  00002fc8 000009 00002fc8 00015ab8  4 @19179 	st_slipspace.o 
+  00002fd4 00000c 00002fd4 00015ac4  4 @19180 	st_slipspace.o 
+  00002fe0 000004 00002fe0 00015ad0  4 @19181 	st_slipspace.o 
+  00002fe8 000028 00002fe8 00015ad8  8 @19183 	st_slipspace.o 
+  00003010 00000e 00003010 00015b00  4 @19282 	st_slipspace.o 
+  00003020 000001 00003020 00015b10  4 @21109 	st_slipspace.o 
+  00003024 000014 00003024 00015b14  4 @21110 	st_slipspace.o 
+  00003038 000008 00003038 00015b28  8 @21111 	st_slipspace.o 
+  00003040 000006 00003040 00015b30  4 @21112 	st_slipspace.o 
+  00003048 00000a 00003048 00015b38  4 @21113 	st_slipspace.o 
+  00003058 000008 00003058 00015b48  8 @21114 	st_slipspace.o 
+  00003060 000008 00003060 00015b50  8 @21115 	st_slipspace.o 
+  00003068 000008 00003068 00015b58  8 @21116 	st_slipspace.o 
+  00003070 000008 00003070 00015b60  8 @21117 	st_slipspace.o 
+  00003078 00000a 00003078 00015b68  4 @21118 	st_slipspace.o 
+  00003084 000006 00003084 00015b74  4 @21119 	st_slipspace.o 
+  0000308c 000007 0000308c 00015b7c  4 @21120 	st_slipspace.o 
+  00003094 00000a 00003094 00015b84  4 @21121 	st_slipspace.o 
+  000030a0 000007 000030a0 00015b90  4 @21122 	st_slipspace.o 
+  000030a8 000006 000030a8 00015b98  4 @21123 	st_slipspace.o 
+  000030b0 00000b 000030b0 00015ba0  4 @21124 	st_slipspace.o 
+  000030c0 000010 000030c0 00015bb0  8 @21125 	st_slipspace.o 
+  000030d0 00000d 000030d0 00015bc0  4 @21126 	st_slipspace.o 
+  000030e0 000010 000030e0 00015bd0  8 @21127 	st_slipspace.o 
+  000030f0 00000d 000030f0 00015be0  4 @21128 	st_slipspace.o 
+  00003100 000010 00003100 00015bf0  8 @21129 	st_slipspace.o 
+  00003110 00000d 00003110 00015c00  4 @21130 	st_slipspace.o 
+  00003120 000014 00003120 00015c10  4 @21171 	st_slipspace.o 
+  00003134 000012 00003134 00015c24  4 @21191 	st_slipspace.o 
+  00003148 00000b 00003148 00015c38  4 @21217 	st_slipspace.o 
+  00003154 00000d 00003154 00015c44  4 @21235 	st_slipspace.o 
+  00003168 000008 00003168 00015c58  8 @21257 	st_slipspace.o 
+  00003170 000014 00003170 00015c60  4 @21292 	st_slipspace.o 
+  00003184 00000e 00003184 00015c74  4 @21313 	st_slipspace.o 
+  00003194 000009 00003194 00015c84  4 @21332 	st_slipspace.o 
+  000031a0 000018 000031a0 00015c90  8 @21356 	st_slipspace.o 
+  000031b8 000009 000031b8 00015ca8  4 @21376 	st_slipspace.o 
+  000031c4 00000b 000031c4 00015cb4  4 @21394 	st_slipspace.o 
+  000031d0 00000b 000031d0 00015cc0  4 @21430 	st_slipspace.o 
+  000031dc 000015 000031dc 00015ccc  4 @21466 	st_slipspace.o 
+  000031f4 000013 000031f4 00015ce4  4 @21502 	st_slipspace.o 
+  00003208 00000c 00003208 00015cf8  4 @21537 	st_slipspace.o 
+  00003214 00000b 00003214 00015d04  4 @21572 	st_slipspace.o 
+  00003220 000009 00003220 00015d10  4 @21606 	st_slipspace.o 
+  0000322c 000007 0000322c 00015d1c  4 @21607 	st_slipspace.o 
+  00003234 00000d 00003234 00015d24  4 @21791 	st_slipspace.o 
+  00003248 000030 00003248 00015d38  8 @21793 	st_slipspace.o 
+  00003278 000024 00003278 00015d68  4 @22640 	st_slipspace.o 
+  0000329c 00002b 0000329c 00015d8c  4 @23388 	st_slipspace.o 
+  000032c8 000014 000032c8 00015db8  4 @23389 	st_slipspace.o 
   000032e0 000008 000032e0 00015dd0  8 __RTTI__44soEventUnitWrapper<22ftOutsideEventObserver> 	st_slipspace.o 
   000032e8 0002e4 000032e8 00015dd8  4 __vt__11stSlipspace 	st_slipspace.o 
-  000035cc 00000c 000035cc 000160bc  4 @23387 	st_slipspace.o 
-  000035d8 000034 000035d8 000160c8  4 @23388 	st_slipspace.o 
+  000035cc 00000c 000035cc 000160bc  4 @23390 	st_slipspace.o 
+  000035d8 000034 000035d8 000160c8  4 @23391 	st_slipspace.o 
   00003610 000008 00003610 00016100  8 __RTTI__11stSlipspace 	st_slipspace.o 
-  00003618 000017 00003618 00016108  4 @23389 	st_slipspace.o 
-  00003630 00000c 00003630 00016120  4 @23390 	st_slipspace.o 
+  00003618 000017 00003618 00016108  4 @23392 	st_slipspace.o 
+  00003630 00000c 00003630 00016120  4 @23393 	st_slipspace.o 
   00003640 000008 00003640 00016130  8 __RTTI__22ftOutsideEventObserver 	st_slipspace.o 
   00003648 00000c 00003648 00016138  4 __vt__41soEventObserver<22ftOutsideEventObserver> 	st_slipspace.o 
-  00003658 000028 00003658 00016148  8 @23391 	st_slipspace.o 
+  00003658 000028 00003658 00016148  8 @23394 	st_slipspace.o 
   00003680 000008 00003680 00016170  8 __RTTI__41soEventObserver<22ftOutsideEventObserver> 	st_slipspace.o 
-  00003688 000008 00003688 00016178  8 @23392 	st_slipspace.o 
-  00003690 00001c 00003690 00016180  4 @23393 	st_slipspace.o 
+  00003688 000008 00003688 00016178  8 @23395 	st_slipspace.o 
+  00003690 00001c 00003690 00016180  4 @23396 	st_slipspace.o 
   000036b0 000008 000036b0 000161a0  8 __RTTI__7stMelee 	st_slipspace.o 
-  000036b8 000010 000036b8 000161a8  8 @23394 	st_slipspace.o 
-  000036c8 000014 000036c8 000161b8  4 @23395 	st_slipspace.o 
+  000036b8 000010 000036b8 000161a8  8 @23397 	st_slipspace.o 
+  000036c8 000014 000036c8 000161b8  4 @23398 	st_slipspace.o 
   000036e0 000008 000036e0 000161d0  8 __RTTI__15stCommonGimmick 	st_slipspace.o 
-  000036e8 000006 000036e8 000161d8  4 @23396 	st_slipspace.o 
-  000036f0 00000c 000036f0 000161e0  4 @23397 	st_slipspace.o 
+  000036e8 000006 000036e8 000161d8  4 @23399 	st_slipspace.o 
+  000036f0 00000c 000036f0 000161e0  4 @23400 	st_slipspace.o 
   00003700 000008 00003700 000161f0  8 __RTTI__5Stage 	st_slipspace.o 
-  00003708 00000c 00003708 000161f8  4 @23398 	st_slipspace.o 
-  00003714 00000c 00003714 00016204  4 @23399 	st_slipspace.o 
+  00003708 00000c 00003708 000161f8  4 @23401 	st_slipspace.o 
+  00003714 00000c 00003714 00016204  4 @23402 	st_slipspace.o 
   00003720 000008 00003720 00016210  8 __RTTI__11soEventUnit 	st_slipspace.o 
-  00003728 000014 00003728 00016218  4 @23400 	st_slipspace.o 
+  00003728 000014 00003728 00016218  4 @23403 	st_slipspace.o 
   00003740 000008 00003740 00016230  8 __RTTI__19soNullableInterface 	st_slipspace.o 
-  00003748 000007 00003748 00016238  4 @23401 	st_slipspace.o 
+  00003748 000007 00003748 00016238  4 @23404 	st_slipspace.o 
   00003758 000014 00003758 00016248  4 __vt__33stClassInfoImpl<56,11stSlipspace> 	st_slipspace.o 
-  0000376c 000021 0000376c 0001625c  4 @23753 	st_slipspace.o 
-  00003790 00000c 00003790 00016280  4 @23754 	st_slipspace.o 
+  0000376c 000021 0000376c 0001625c  4 @23756 	st_slipspace.o 
+  00003790 00000c 00003790 00016280  4 @23757 	st_slipspace.o 
   000037a0 000008 000037a0 00016290  8 __RTTI__33stClassInfoImpl<56,11stSlipspace> 	st_slipspace.o 
-  000037a8 00000c 000037a8 00016298  4 @23755 	st_slipspace.o 
+  000037a8 00000c 000037a8 00016298  4 @23758 	st_slipspace.o 
   000037b8 000008 000037b8 000162a8  8 __RTTI__11stClassInfo 	st_slipspace.o 
   000037c0 00000c 000037c0 000162b0  4 @STRING@__ct__11stSlipspaceFv 	st_slipspace.o 
 
@@ -1486,11 +1479,11 @@ Memory map:
                        Starting Size     File
                        address           Offset
                  .init 00000000 00000000 00000040
-                 .text 00000000 0001284c 00000040
-                .ctors 00000000 00000008 0001288c
-                .dtors 00000000 0000000c 00012894
-               .rodata 00000000 0000024c 000128a0
+                 .text 00000000 00012868 00000040
+                .ctors 00000000 00000008 000128a8
+                .dtors 00000000 0000000c 000128b0
+               .rodata 00000000 0000022c 000128c0
                  .data 00000000 000037cc 00012af0
                   .bss 00000000 000001ec 000162c0
-      .PPC.EMB.apuinfo 00000000 00000000 000357f0
+      .PPC.EMB.apuinfo 00000000 00000000 000356a0
                  .line          00000000 000162c0
