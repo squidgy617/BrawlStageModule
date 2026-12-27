@@ -84,7 +84,8 @@ bool stSlipspace::loading()
 void stSlipspace::update(float deltaFrame)
 {
     // If time mode, force score display on
-    if (_gameMode == Game_Rule_Time)
+    stSlipspaceData* stageData = static_cast<stSlipspaceData*>(this->m_stageData);
+    if (_gameMode == Game_Rule_Time && stageData->useSlipspaceRules)
     {
         if (g_IfMngr != NULL)
         {
@@ -106,7 +107,7 @@ void stSlipspace::update(float deltaFrame)
     }
 
     // Force our dummy fighter slot to team 5 so KO tracking works right
-    if (g_ftManager->m_isTeams)
+    if (g_ftManager->m_isTeams && stageData->useSlipspaceRules)
     {
         g_GameGlobal->m_resultInfo->m_playersResultInfo[KO_PLAYERINDEX].m_teamNo = 5;
     }
@@ -234,8 +235,6 @@ void stSlipspace::update(float deltaFrame)
         this->cameraFramesOut = 0;
     }
     // End dynamic blast zone stuff
-
-    stSlipspaceData* stageData = static_cast<stSlipspaceData*>(this->m_stageData);
 
     itManager* itemManager = itManager::getInstance();
     if (!this->isItemsInitialized && itemManager->isCompItemKindArchive(Item_Hammer, 0, true)) {
@@ -1012,27 +1011,17 @@ void stSlipspace::update(float deltaFrame)
 }
 void stSlipspace::createObj()
 {
-    if (g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameMode == Game_Mode_Target) {
-        this->patchInstructions();
-    }
-    // If coin, switch to time, so that players don't drop coins
     GameRule gameRule = g_ftManager->m_gameRule;
     // Store selected game mode for later
     _gameMode = gameRule;
-    if (_gameMode == Game_Rule_Coin) {
-        g_ftManager->m_gameRule = Game_Rule_Time;
+    
+    if (g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameMode == Game_Mode_Target) {
+        this->patchInstructions();
     }
-    // Example snippet to force coin mode result screen instead of time result screen
-    // else if (_gameMode == Game_Rule_Time) {
-    //     g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameRule = Game_Rule_Coin;
-    //     g_GameGlobal->m_resultInfo->m_gameRule = Game_Rule_Coin;
-    // }
     
     // TODO: Look into switching UI to stock icon and number left if more than certain amount of targets (check IfCenter createModel functions)
 
     this->level = 0; // TODO
-
-    // TODO: Look into using PokemonResource/AssistResource for Enemy spawns as an option if no Pokemon/Assist is loaded?
 
     testStageParamInit(m_fileData, 0xA);
     testStageDataInit(m_fileData, 0x14, 1);
@@ -1118,6 +1107,19 @@ void stSlipspace::createObj()
     this->setStageAttackData(&stageData->damageFloors[0], 0);
     this->setStageAttackData(&stageData->damageFloors[1], 1);
     this->setStageAttackData(&stageData->damageFloors[2], 2);
+
+    // If coin, switch to time, so that players don't drop coins
+    if (stageData->useSlipspaceRules)
+    {
+        if (_gameMode == Game_Rule_Coin) {
+            g_ftManager->m_gameRule = Game_Rule_Time;
+        }
+        // Example snippet to force coin mode result screen instead of time result screen
+        // else if (_gameMode == Game_Rule_Time) {
+        //     g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameRule = Game_Rule_Coin;
+        //     g_GameGlobal->m_resultInfo->m_gameRule = Game_Rule_Coin;
+        // }
+    }
 
     // Set up max spawns
     switch (g_GameGlobal->m_modeMelee->m_meleeInitData.m_numPlayers)
@@ -2308,76 +2310,83 @@ void stSlipspace::notifyEventOnDamage(int entryId, u32 hp, soDamage* damage)
     }
     // End dynamic blast zones
 
-    // If coin mode, drop coins
-    if (_gameMode == Game_Rule_Coin)
+    if (stageData->useSlipspaceRules)
     {
-        ftEntry* hitPlayer = g_ftManager->m_entryManager->getEntity(entryId);
-        Fighter* fighter = g_ftManager->getFighter(entryId, hitPlayer->m_activeInstanceIndex);
-        itManager* itemManager = itManager::getInstance();
-        u32 coins = hitPlayer->m_owner->getCoin();
-        if (coins > 0)
+        // If coin mode, drop coins
+        if (_gameMode == Game_Rule_Coin)
         {
-            if (damage->m_damageAdd < coins)
+            ftEntry* hitPlayer = g_ftManager->m_entryManager->getEntity(entryId);
+            Fighter* fighter = g_ftManager->getFighter(entryId, hitPlayer->m_activeInstanceIndex);
+            itManager* itemManager = itManager::getInstance();
+            u32 coins = hitPlayer->m_owner->getCoin();
+            if (coins > 0)
             {
-                coins = damage->m_damageAdd;
-            }
-            hitPlayer->m_owner->addCoin(-1 * (coins));
-            // TODO: getConstantFloat is done for the if condition where there is no knockback - replicate that here?
-            // Reimplemented part from dropItemCheck
-            float unk = soValueAccesser::getConstantFloat(fighter->m_moduleAccesser, 0xd20, 0);
-            Vec2f directionalVelocity = Vec2f(0, 0);
-            Vec2f velocity = Vec2f(damage->m_140, damage->m_144);
-            double damageAngle = soDamageUtilActor::getDamageAngle(fighter->m_moduleAccesser, damage->m_reaction, damage->m_lr, damage->m_attackData.m_vector, &velocity);
-            SituationKind situation = fighter->m_moduleAccesser->getSituationModule().getKind();
-            // If grounded, prevent coins from firing directly sideways
-            if (situation == Situation_Ground)
-            {
-                if (damageAngle == 0.0)
+                if (damage->m_damageAdd < coins)
                 {
-                    damageAngle = M_PI / 2;
+                    coins = damage->m_damageAdd;
                 }
-            }
-            // If in the air and facing right, mirror so coins always launch away from hit
-            else if (damage->m_lr > 0.0)
-            {
-                if (damageAngle <= M_PI)
+                hitPlayer->m_owner->addCoin(-1 * (coins));
+                // TODO: getConstantFloat is done for the if condition where there is no knockback - replicate that here?
+                // Reimplemented part from dropItemCheck
+                float unk = soValueAccesser::getConstantFloat(fighter->m_moduleAccesser, 0xd20, 0);
+                Vec2f directionalVelocity = Vec2f(0, 0);
+                Vec2f velocity = Vec2f(damage->m_140, damage->m_144);
+                double damageAngle = soDamageUtilActor::getDamageAngle(fighter->m_moduleAccesser, damage->m_reaction, damage->m_lr, damage->m_attackData.m_vector, &velocity);
+                SituationKind situation = fighter->m_moduleAccesser->getSituationModule().getKind();
+                // If grounded, prevent coins from firing directly sideways
+                if (situation == Situation_Ground)
                 {
-                    damageAngle = M_PI - damageAngle;
+                    if (damageAngle == 0.0)
+                    {
+                        damageAngle = M_PI / 2;
+                    }
                 }
-                else
+                // If in the air and facing right, mirror so coins always launch away from hit
+                else if (damage->m_lr > 0.0)
                 {
-                    damageAngle = (3 * M_PI) - damageAngle;
+                    if (damageAngle <= M_PI)
+                    {
+                        damageAngle = M_PI - damageAngle;
+                    }
+                    else
+                    {
+                        damageAngle = (3 * M_PI) - damageAngle;
+                    }
                 }
+                Vec2f magnitude = Vec2f(damage->m_reaction * 0.01, 0);
+                magnitude.rot(&directionalVelocity, damageAngle);
+                // Vec2f::rot(damageAngle, &magnitude, &directionalVelocity);
+                Vec3f position = Vec3f(damage->m_collisionLog.m_pos.m_x, damage->m_collisionLog.m_pos.m_y, 0.0);
+                itemManager->createMoney((char*)fighter->m_taskId, &position, &directionalVelocity, coins, 1, 0);
             }
-            Vec2f magnitude = Vec2f(damage->m_reaction * 0.01, 0);
-            magnitude.rot(&directionalVelocity, damageAngle);
-            // Vec2f::rot(damageAngle, &magnitude, &directionalVelocity);
-            Vec3f position = Vec3f(damage->m_collisionLog.m_pos.m_x, damage->m_collisionLog.m_pos.m_y, 0.0);
-            itemManager->createMoney((char*)fighter->m_taskId, &position, &directionalVelocity, coins, 1, 0);
         }
     }
 }
 
 void stSlipspace::notifyEventBeat(int entryId1, int entryId2)
 {
-    if (_gameMode == Game_Rule_Time)
+    stSlipspaceData* stageData = static_cast<stSlipspaceData*>(m_stageData);
+    if (stageData->useSlipspaceRules)
     {
-        // If a player is defeated, copy their KOs to their killer
-        ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId2);
-        if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+        if (_gameMode == Game_Rule_Time)
         {
-            int defeatedBeatCount = defeatedPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
-            // If the player was defeated by another player, copy their KOs to the other player
-            ftEntry* killerPlayer = g_ftManager->m_entryManager->getEntity(entryId1);
-            if (killerPlayer != NULL && killerPlayer->m_playerNo < 4 && killerPlayer->m_owner != NULL)
+            // If a player is defeated, copy their KOs to their killer
+            ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId2);
+            if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
             {
-                int killerBeatCount = killerPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
-                int addKOs = percentOf(defeatedBeatCount, DEATH_KO_PERCENT);
-                // Give defeated player kills to killer
-                killerPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, killerBeatCount + addKOs);
-                // Neutralize the player beat counts so killing players doesn't give points
-                defeatedPlayer->m_owner->setBeatCount(killerPlayer->m_playerNo, 0);
-                killerPlayer->m_owner->setBeatCount(defeatedPlayer->m_playerNo, 0);
+                int defeatedBeatCount = defeatedPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
+                // If the player was defeated by another player, copy their KOs to the other player
+                ftEntry* killerPlayer = g_ftManager->m_entryManager->getEntity(entryId1);
+                if (killerPlayer != NULL && killerPlayer->m_playerNo < 4 && killerPlayer->m_owner != NULL)
+                {
+                    int killerBeatCount = killerPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
+                    int addKOs = percentOf(defeatedBeatCount, DEATH_KO_PERCENT);
+                    // Give defeated player kills to killer
+                    killerPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, killerBeatCount + addKOs);
+                    // Neutralize the player beat counts so killing players doesn't give points
+                    defeatedPlayer->m_owner->setBeatCount(killerPlayer->m_playerNo, 0);
+                    killerPlayer->m_owner->setBeatCount(defeatedPlayer->m_playerNo, 0);
+                }
             }
         }
     }
@@ -2395,30 +2404,33 @@ void stSlipspace::notifyEventDead(int entryId, int deadCount, Fighter::Dead::Rea
         }
     }
     
-    if (_gameMode == Game_Rule_Time)
+    if (stageData->useSlipspaceRules)
     {
-        // If a player is dead, erase some of their KOs
-        ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId);
-        if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+        if (_gameMode == Game_Rule_Time)
         {
-            // Remove KOs
-            int defeatedBeatCount = defeatedPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
-            int removeKOs = percentOf(defeatedBeatCount, DEATH_KO_PERCENT);
-            defeatedPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, defeatedBeatCount - removeKOs);
-            // Set dead count to 0 so player doesn't lose an extra KO
-            defeatedPlayer->m_owner->setDeadCount(0);
+            // If a player is dead, erase some of their KOs
+            ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId);
+            if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+            {
+                // Remove KOs
+                int defeatedBeatCount = defeatedPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
+                int removeKOs = percentOf(defeatedBeatCount, DEATH_KO_PERCENT);
+                defeatedPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, defeatedBeatCount - removeKOs);
+                // Set dead count to 0 so player doesn't lose an extra KO
+                defeatedPlayer->m_owner->setDeadCount(0);
+            }
         }
-    }
-    else if (_gameMode == Game_Rule_Coin)
-    {
-        // If a player is dead, erase some of their coins
-        ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId);
-        if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+        else if (_gameMode == Game_Rule_Coin)
         {
-            int coins = defeatedPlayer->m_owner->getCoin();
-            int removeCoins = percentOf(coins, DEATH_COIN_PERCENT);
-            // Subtract 10% of coins from player
-            defeatedPlayer->m_owner->addCoin(-1 * removeCoins);
+            // If a player is dead, erase some of their coins
+            ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId);
+            if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+            {
+                int coins = defeatedPlayer->m_owner->getCoin();
+                int removeCoins = percentOf(coins, DEATH_COIN_PERCENT);
+                // Subtract 10% of coins from player
+                defeatedPlayer->m_owner->addCoin(-1 * removeCoins);
+            }
         }
     }
 }
@@ -2436,14 +2448,18 @@ int stSlipspace::percentOf(int value, int percent)
 
 void stSlipspace::notifyEventSuicide(int entryId)
 {
-    if (_gameMode == Game_Rule_Time)
+    stSlipspaceData* stageData = static_cast<stSlipspaceData*>(m_stageData);
+    if (stageData->useSlipspaceRules)
     {
-        // If a player SDs, set suicide count to 0 so it matches death count
-        ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId);
-        if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+        if (_gameMode == Game_Rule_Time)
         {
-            // For some reason, if there aren't at least as many deaths as SDs, it shows -99999 on the result screen, so this fixes that
-            defeatedPlayer->m_owner->setSuicideCount(0);
+            // If a player SDs, set suicide count to 0 so it matches death count
+            ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId);
+            if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
+            {
+                // For some reason, if there aren't at least as many deaths as SDs, it shows -99999 on the result screen, so this fixes that
+                defeatedPlayer->m_owner->setSuicideCount(0);
+            }
         }
     }
 }
@@ -2692,59 +2708,63 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
         {
             if (enemyMessageKind == Enemy::Message_Damage)
             {
-                // TODO: make this optional for builds that don't use FS meter... somehow
-                // If FS meter, enemies give FS meter
-                if (g_GameGlobal->m_setRule->m_spMeleeSetting8)
+                stSlipspaceData* stageData = static_cast<stSlipspaceData*>(m_stageData);
+                if (stageData->useSlipspaceRules)
                 {
-                    emManager* enemyManager = emManager::getInstance();
-                    Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
-                    soDamageAttackerInfo* attackerInfo = enemy->m_moduleAccesser->getDamageModule().getAttackerInfo();
-                    int playerEntryId = g_ftManager->getEntryIdFromTaskId(attackerInfo->m_indirectTaskId, (int*)0x0);
-                    if (playerEntryId != -1)
+                    // TODO: make this optional for builds that don't use FS meter... somehow
+                    // If FS meter, enemies give FS meter
+                    if (g_GameGlobal->m_setRule->m_spMeleeSetting8)
                     {
-                        ftEntry* playerEntry = g_ftManager->m_entryManager->getEntity(playerEntryId);
-                        if (playerEntry != NULL)
+                        emManager* enemyManager = emManager::getInstance();
+                        Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
+                        soDamageAttackerInfo* attackerInfo = enemy->m_moduleAccesser->getDamageModule().getAttackerInfo();
+                        int playerEntryId = g_ftManager->getEntryIdFromTaskId(attackerInfo->m_indirectTaskId, (int*)0x0);
+                        if (playerEntryId != -1)
                         {
-                            playerEntry->m_finalSmashAmount += ((enemy->getScore() / 100) / 2);
-                        }
-                    }
-                }
-                // If coin mode, enemies drop coins 
-                if (_gameMode == Game_Rule_Coin)
-                {
-                    emManager* enemyManager = emManager::getInstance();
-                    Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
-                    Vec3f pos = soExternalValueAccesser::getPos(enemy);
-                    // TODO: properly calculate this vector
-                    Vec2f vec = Vec2f(0,0);
-
-                    itemManager->createMoney((char*)enemy->m_taskId, &pos, &vec, enemy->getScore() / 10, 1, 0);
-                }
-                // If score mode, enemies give points
-                else if (_gameMode == Game_Rule_Time)
-                {
-                    emManager* enemyManager = emManager::getInstance();
-                    Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
-                    soDamageAttackerInfo* attackerInfo = enemy->m_moduleAccesser->getDamageModule().getAttackerInfo();
-                    // TODO: Figure out how to handle Goomba stomps? Might require hardcoding...
-                    int playerEntryId = g_ftManager->getEntryIdFromTaskId(attackerInfo->m_indirectTaskId, (int*)0x0);
-                    if (playerEntryId != -1)
-                    {
-                        ftEntry* playerEntry = g_ftManager->m_entryManager->getEntity(playerEntryId);
-                        if (playerEntry != NULL)
-                        {
-                            int playerIndex = playerEntry->m_playerNo;
-                            ftOwner* playerOwner = playerEntry->m_owner;
-                            if (playerOwner != NULL)
+                            ftEntry* playerEntry = g_ftManager->m_entryManager->getEntity(playerEntryId);
+                            if (playerEntry != NULL)
                             {
-                                int enemyBeats = ((enemy->getScore() / 100) / 2);
-                                int currentBeatCount = playerOwner->getBeatCount(KO_PLAYERINDEX);
-                                playerOwner->setBeatCount(KO_PLAYERINDEX, currentBeatCount + enemyBeats); // Increment KO count by 1
+                                playerEntry->m_finalSmashAmount += ((enemy->getScore() / 100) / 2);
                             }
                         }
                     }
+                    // If coin mode, enemies drop coins 
+                    if (_gameMode == Game_Rule_Coin)
+                    {
+                        emManager* enemyManager = emManager::getInstance();
+                        Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
+                        Vec3f pos = soExternalValueAccesser::getPos(enemy);
+                        // TODO: properly calculate this vector
+                        Vec2f vec = Vec2f(0,0);
+
+                        itemManager->createMoney((char*)enemy->m_taskId, &pos, &vec, enemy->getScore() / 10, 1, 0);
+                    }
+                    // If score mode, enemies give points
+                    else if (_gameMode == Game_Rule_Time)
+                    {
+                        emManager* enemyManager = emManager::getInstance();
+                        Enemy* enemy = enemyManager->getEnemyPtrFromId(enemyCreateId);
+                        soDamageAttackerInfo* attackerInfo = enemy->m_moduleAccesser->getDamageModule().getAttackerInfo();
+                        // TODO: Figure out how to handle Goomba stomps? Might require hardcoding...
+                        int playerEntryId = g_ftManager->getEntryIdFromTaskId(attackerInfo->m_indirectTaskId, (int*)0x0);
+                        if (playerEntryId != -1)
+                        {
+                            ftEntry* playerEntry = g_ftManager->m_entryManager->getEntity(playerEntryId);
+                            if (playerEntry != NULL)
+                            {
+                                int playerIndex = playerEntry->m_playerNo;
+                                ftOwner* playerOwner = playerEntry->m_owner;
+                                if (playerOwner != NULL)
+                                {
+                                    int enemyBeats = ((enemy->getScore() / 100) / 2);
+                                    int currentBeatCount = playerOwner->getBeatCount(KO_PLAYERINDEX);
+                                    playerOwner->setBeatCount(KO_PLAYERINDEX, currentBeatCount + enemyBeats); // Increment KO count by 1
+                                }
+                            }
+                        }
+                    }
+                    // TODO: If stock, at certain intervals, everyone but highest score loses stock, and scores reset?
                 }
-                // TODO: If stock, at certain intervals, everyone but highest score loses stock, and scores reset?
             }
             if (enemyMessageKind == Enemy::Message_Destruct || enemyMessageKind == Enemy::Message_Remove)
             {
