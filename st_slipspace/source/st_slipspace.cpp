@@ -190,23 +190,26 @@ void stSlipspace::update(float deltaFrame)
                         break;
                 }
                 // Draw 2D effect on screen
-                Vec3f pos = Vec3f(0, -10, 0);
-                Vec3f rot = Vec3f(0, 0, 0);
-                Vec3f scale = Vec3f(0.25, 0.25, 0.25);
-                g_ecMgr->setDrawPrio(1);
-                g_ecMgr->preSet2dScene(true);
-                g_ecMgr->preSetAnmIdx(effectIndex, effectIndex, effectIndex, effectIndex, effectIndex, effectIndex);
-                g_ecMgr->setEffect(ef_ptc_adv_cmn_cannon_3, &pos, &rot, &scale);
-                g_ecMgr->preSetAnmIdx(0, 0, 0, 0, 0, 0);
-                g_ecMgr->preSet2dScene(false);
-                g_ecMgr->setDrawPrio(0xffffffff);
-                // Play SFX
-                if (difficultySfx > 0)
+                if (stageData->displayDifficulty)
                 {
-                    // Jank volume control
-                    for (int i = 0; i < volume; i++)
+                    Vec3f pos = Vec3f(0, -10, 0);
+                    Vec3f rot = Vec3f(0, 0, 0);
+                    Vec3f scale = Vec3f(0.25, 0.25, 0.25);
+                    g_ecMgr->setDrawPrio(1);
+                    g_ecMgr->preSet2dScene(true);
+                    g_ecMgr->preSetAnmIdx(effectIndex, effectIndex, effectIndex, effectIndex, effectIndex, effectIndex);
+                    g_ecMgr->setEffect(ef_ptc_adv_cmn_cannon_3, &pos, &rot, &scale);
+                    g_ecMgr->preSetAnmIdx(0, 0, 0, 0, 0, 0);
+                    g_ecMgr->preSet2dScene(false);
+                    g_ecMgr->setDrawPrio(0xffffffff);
+                    // Play SFX
+                    if (difficultySfx > 0)
                     {
-                        playSeBasic((SndID)difficultySfx, 0);
+                        // Jank volume control
+                        for (int i = 0; i < volume; i++)
+                        {
+                            playSeBasic((SndID)difficultySfx, 0);
+                        }
                     }
                 }
                 _effectShown = true;
@@ -1014,7 +1017,7 @@ void stSlipspace::createObj()
     GameRule gameRule = g_ftManager->m_gameRule;
     // Store selected game mode for later
     _gameMode = gameRule;
-    
+
     if (g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameMode == Game_Mode_Target) {
         this->patchInstructions();
     }

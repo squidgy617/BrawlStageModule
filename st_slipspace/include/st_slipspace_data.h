@@ -37,7 +37,7 @@ struct stSlipspaceData {
     int minStop;
     int maxStop;
     bool useSlipspaceRules;
-    bool _1;
+    bool displayDifficulty;
     bool _2;
     bool _3;
     int spawnTimer;

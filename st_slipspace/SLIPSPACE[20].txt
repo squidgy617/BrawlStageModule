@@ -727,8 +727,8 @@ Default: 180
 	/EndDescription
 1
 
-useSlipspaceRules, _, _, _
-Default: true, false, false, false
+useSlipspaceRules, displayDifficulty, _, _
+Default: true, true, false, false
 	/EndDescription
 6
 
