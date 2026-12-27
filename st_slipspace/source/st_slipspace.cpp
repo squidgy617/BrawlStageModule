@@ -51,6 +51,7 @@ int _checkpointCount = 0; // Number of checkpoints in the stage tour
 TourState* _lastCheckpoint = NULL; // The last checkpoint tour state that was hit
 grTourObject* _stagePositionTourObject = NULL; // Stage position tour object
 EnemyOverride* _enemyOverride = NULL;
+int _maxSpawns = 0; // Maximum number of enemies that can spawn in this match
 
 // TODO: Possibly change these vectors to use a different heap. ItemExtraResource might work? Only used for trophies spawned by Celebi(?), and we don't allow Pokemon
 Vector<SpawnerGroup*> _spawnerGroups(Heaps::StageInstance); // List of spawner groups in stage
@@ -68,7 +69,7 @@ Vector<EnemyPac*> _enemyPacs(Heaps::StageInstance);
 Tour _tour; // Tour
 Vector<EnemyModule*> _loadedEnemyModules(Heaps::StageInstance); // List of loaded enemy modules
 
-bool _effectShown = false;
+bool _effectShown = false; // Whether or not the difficulty effect has been displayed already
 
 stSlipspace* stSlipspace::create()
 {
@@ -534,7 +535,7 @@ void stSlipspace::update(float deltaFrame)
             }
         }
 
-        for (int i = 0; i < stageData->maxSpawns; i++)
+        for (int i = 0; i < _maxSpawns; i++)
         {
             if (_spawnQueue.size() > i)
             {
@@ -676,7 +677,7 @@ void stSlipspace::update(float deltaFrame)
         }
 
         // Iterate through spawners and spawn enemies
-        for (int i = 0; i < availableSpawnerCount && _enemyCount < stageData->maxSpawns && _spawnQueue.size() > 0; i++)
+        for (int i = 0; i < availableSpawnerCount && _enemyCount < _maxSpawns && _spawnQueue.size() > 0; i++)
         {
             int si = randomizedSpawnerIndexes[i];
             // Check if spawner is still available, and if not, skip it
@@ -784,10 +785,10 @@ void stSlipspace::update(float deltaFrame)
         // Queue spawns if there's room
         if (isEnemiesInitialized)
         {
-            for (int i = 0; i < stageData->maxSpawns; i++)
+            for (int i = 0; i < _maxSpawns; i++)
             {
                 // TODO: Group enemies of the same type together in queue?
-                if (_spawnQueue.size() < stageData->maxSpawns)
+                if (_spawnQueue.size() < _maxSpawns)
                 {
                     // Select random enemy
                     int randomIndex = getRandomEnemy();
@@ -1117,6 +1118,23 @@ void stSlipspace::createObj()
     this->setStageAttackData(&stageData->damageFloors[0], 0);
     this->setStageAttackData(&stageData->damageFloors[1], 1);
     this->setStageAttackData(&stageData->damageFloors[2], 2);
+
+    // Set up max spawns
+    switch (g_GameGlobal->m_modeMelee->m_meleeInitData.m_numPlayers)
+    {
+        case 1:
+            _maxSpawns = stageData->p1maxSpawns;
+            break;
+        case 2:
+            _maxSpawns = stageData->p2maxSpawns;
+            break;
+        case 3:
+            _maxSpawns = stageData->p3maxSpawns;
+            break;
+        case 4:
+            _maxSpawns = stageData->p4maxSpawns;
+            break;
+    }
 
     if (g_GameGlobal->m_modeMelee->m_meleeInitData.m_gameMode == Game_Mode_Target) {
         this->applySeed();

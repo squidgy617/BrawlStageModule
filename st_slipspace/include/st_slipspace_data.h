@@ -36,7 +36,10 @@ struct stSlipspaceData {
     float stopKBRatio;
     int minStop;
     int maxStop;
-    int maxSpawns;
+    bool useSlipspaceRules;
+    bool _1;
+    bool _2;
+    bool _3;
     int spawnTimer;
     bool dynamicBlastZones;
     bool cameraRangeSpawns;
@@ -47,6 +50,10 @@ struct stSlipspaceData {
     float enemyDeleteOffsetUp;
     float enemyDeleteOffsetDown;
     float reservedResourceMem;
+    int p1maxSpawns;
+    int p2maxSpawns;
+    int p3maxSpawns;
+    int p4maxSpawns;
 
 
     //STATIC_CHECK(sizeof(stSlipspaceData) == 500)

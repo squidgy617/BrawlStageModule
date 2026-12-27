@@ -727,10 +727,10 @@ Default: 180
 	/EndDescription
 1
 
-Maximum Enemies
-Default: 10
+useSlipspaceRules, _, _, _
+Default: true, false, false, false
 	/EndDescription
-1
+6
 
 Spawn Delay
 Default: 60
@@ -766,3 +766,23 @@ Reserved StageResource Memory
 Default: 0.0
 	/EndDescription
 0
+
+1 Player Maximum Enemies
+Default: 10
+	/EndDescription
+1
+
+2 Player Maximum Enemies
+Default: 10
+	/EndDescription
+1
+
+3 Player Maximum Enemies
+Default: 10
+	/EndDescription
+1
+
+4 Player Maximum Enemies
+Default: 10
+	/EndDescription
+1
