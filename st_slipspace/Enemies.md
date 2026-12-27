@@ -57,3 +57,16 @@ LA-Bit 6 - When enabled, Topi cannot switch states/actions (used to make sure he
 2 - Search area to start sliding toward target
 3 - Search area to turn around
 6 - Search area to start walking toward target
+
+## Weaknesses
+Normal      1.0
+Slash       1.0
+Electric    1.0
+Ice         0.5
+Fire        2.0
+Grass       1.0
+Water       0.75
+Dark        1.0
+Aura        1.0
+Direct      1.0
+Indirect    1.0
