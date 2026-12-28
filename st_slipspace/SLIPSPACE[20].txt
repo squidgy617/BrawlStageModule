@@ -816,3 +816,18 @@ Fixed KOs Gained on KO
 Default: 0
 	/EndDescription
 1
+
+Max KOs Lost on Defeat
+Default: 0
+	/EndDescription
+1
+
+Max Coins Lost on Defeat
+Default: 0
+	/EndDescription
+1
+
+Max KOs Gained on KO
+Default: 0
+	/EndDescription
+1

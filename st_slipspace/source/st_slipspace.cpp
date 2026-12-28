@@ -2422,6 +2422,10 @@ void stSlipspace::notifyEventBeat(int entryId1, int entryId2)
                     // Add percentage and fixed count based on settings
                     int addKOs = percentOf(defeatedBeatCount, stageData->killKoPercent);
                     addKOs = addKOs + stageData->killKoFixed;
+                    if (stageData->killKoMax > 0 && addKOs > stageData->killKoMax)
+                    {
+                        addKOs = stageData->killKoMax;
+                    }
                     // Give defeated player kills to killer
                     killerPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, killerBeatCount + addKOs);
                     // Neutralize the player beat counts so killing players doesn't give points
@@ -2458,6 +2462,10 @@ void stSlipspace::notifyEventDead(int entryId, int deadCount, Fighter::Dead::Rea
                 // Add percentage and fixed count based on settings
                 int removeKOs = percentOf(defeatedBeatCount, stageData->deathKoPercent);
                 removeKOs = removeKOs + stageData->deathKoFixed;
+                if (stageData->deathKoMax > 0 && removeKOs > stageData->deathKoMax)
+                {
+                    removeKOs = stageData->deathKoMax;
+                }
                 defeatedPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, defeatedBeatCount - removeKOs);
                 // Set dead count to 0 so player doesn't lose an extra KO
                 defeatedPlayer->m_owner->setDeadCount(0);
@@ -2472,6 +2480,10 @@ void stSlipspace::notifyEventDead(int entryId, int deadCount, Fighter::Dead::Rea
                 int coins = defeatedPlayer->m_owner->getCoin();
                 int removeCoins = percentOf(coins, stageData->deathCoinPercent);
                 removeCoins = removeCoins + stageData->deathCoinFixed;
+                if (stageData->deathCoinMax > 0 && removeCoins > stageData->deathCoinMax)
+                {
+                    removeCoins = stageData->deathCoinMax;
+                }
                 // Subtract % of coins from player
                 defeatedPlayer->m_owner->addCoin(-1 * removeCoins);
                 // Queue coins to drop on respawn

@@ -60,6 +60,9 @@ struct stSlipspaceData {
     int deathCoinFixed;
     int killKoPercent;
     int killKoFixed;
+    int deathKoMax;
+    int deathCoinMax;
+    int killKoMax;
 
 
     //STATIC_CHECK(sizeof(stSlipspaceData) == 500)
