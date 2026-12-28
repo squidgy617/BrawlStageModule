@@ -786,3 +786,33 @@ Default: 10
 Default: 10
 	/EndDescription
 1
+
+Percent KOs Lost on Defeat
+Default: 10
+	/EndDescription
+1
+
+Fixed KOs Lost on Defeat
+Default: 0
+	/EndDescription
+1
+
+Percent Coins Lost on Defeat
+Default: 10
+	/EndDescription
+1
+
+Fixed Coins Lost on Defeat
+Default: 0
+	/EndDescription
+1
+
+Percent KOs Gained on KO
+Default: 10
+	/EndDescription
+1
+
+Fixed KOs Gained on KO
+Default: 0
+	/EndDescription
+1

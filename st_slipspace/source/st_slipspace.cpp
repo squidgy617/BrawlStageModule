@@ -36,8 +36,6 @@
 static stClassInfoImpl<Stages::TBreak, stSlipspace> classInfo = stClassInfoImpl<Stages::TBreak, stSlipspace>();
 
 int KO_PLAYERINDEX = 6; // We store KOs on player index 6 (player 7) which is a multi-man slot, not a real player
-int DEATH_COIN_PERCENT = 10; // Percentage of coins players lose on death in coin battles
-int DEATH_KO_PERCENT = 10; // Percentage of KOs players lose on death in timed battles
 EfID DIFFICULTY_GFX = ef_ptc_adv_cmn_cannon_3; // Hijack the cannon3 GFX from Subspace to use for difficulty display
 
 int _enemyCount = 0; // Number of enemies currently spawned
@@ -2411,17 +2409,19 @@ void stSlipspace::notifyEventBeat(int entryId1, int entryId2)
     {
         if (_gameMode == Game_Rule_Time)
         {
-            // If a player is defeated, copy their KOs to their killer
+            // If a player is defeated, add KOs to their killer
             ftEntry* defeatedPlayer = g_ftManager->m_entryManager->getEntity(entryId2);
             if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
             {
                 int defeatedBeatCount = defeatedPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
-                // If the player was defeated by another player, copy their KOs to the other player
+                // If the player was defeated by another player, add KOs to the other player
                 ftEntry* killerPlayer = g_ftManager->m_entryManager->getEntity(entryId1);
                 if (killerPlayer != NULL && killerPlayer->m_playerNo < 4 && killerPlayer->m_owner != NULL)
                 {
                     int killerBeatCount = killerPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
-                    int addKOs = percentOf(defeatedBeatCount, DEATH_KO_PERCENT);
+                    // Add percentage and fixed count based on settings
+                    int addKOs = percentOf(defeatedBeatCount, stageData->killKoPercent);
+                    addKOs = addKOs + stageData->killKoFixed;
                     // Give defeated player kills to killer
                     killerPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, killerBeatCount + addKOs);
                     // Neutralize the player beat counts so killing players doesn't give points
@@ -2455,7 +2455,9 @@ void stSlipspace::notifyEventDead(int entryId, int deadCount, Fighter::Dead::Rea
             {
                 // Remove KOs
                 int defeatedBeatCount = defeatedPlayer->m_owner->getBeatCount(KO_PLAYERINDEX);
-                int removeKOs = percentOf(defeatedBeatCount, DEATH_KO_PERCENT);
+                // Add percentage and fixed count based on settings
+                int removeKOs = percentOf(defeatedBeatCount, stageData->deathKoPercent);
+                removeKOs = removeKOs + stageData->deathKoFixed;
                 defeatedPlayer->m_owner->setBeatCount(KO_PLAYERINDEX, defeatedBeatCount - removeKOs);
                 // Set dead count to 0 so player doesn't lose an extra KO
                 defeatedPlayer->m_owner->setDeadCount(0);
@@ -2468,8 +2470,9 @@ void stSlipspace::notifyEventDead(int entryId, int deadCount, Fighter::Dead::Rea
             if (defeatedPlayer != NULL && defeatedPlayer->m_playerNo < 4 && defeatedPlayer->m_owner != NULL)
             {
                 int coins = defeatedPlayer->m_owner->getCoin();
-                int removeCoins = percentOf(coins, DEATH_COIN_PERCENT);
-                // Subtract 10% of coins from player
+                int removeCoins = percentOf(coins, stageData->deathCoinPercent);
+                removeCoins = removeCoins + stageData->deathCoinFixed;
+                // Subtract % of coins from player
                 defeatedPlayer->m_owner->addCoin(-1 * removeCoins);
                 // Queue coins to drop on respawn
                 playerCoinsQueued[defeatedPlayer->m_playerNo] = removeCoins;

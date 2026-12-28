@@ -54,6 +54,12 @@ struct stSlipspaceData {
     int p2maxSpawns;
     int p3maxSpawns;
     int p4maxSpawns;
+    int deathKoPercent;
+    int deathKoFixed;
+    int deathCoinPercent;
+    int deathCoinFixed;
+    int killKoPercent;
+    int killKoFixed;
 
 
     //STATIC_CHECK(sizeof(stSlipspaceData) == 500)
