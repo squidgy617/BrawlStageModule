@@ -2795,7 +2795,7 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
                         // TODO: properly calculate this vector
                         Vec2f vec = Vec2f(0,0.5);
 
-                        itemManager->createMoney((char*)enemy->m_taskId, &pos, &vec, enemy->getScore() / 10, 1, 0);
+                        itemManager->createMoney((char*)enemy->m_taskId, &pos, &vec, enemy->getScore() / 100, 1, 0);
                     }
                     // If score mode, enemies give points
                     else if (_gameMode == Game_Rule_Time)
