@@ -68,7 +68,7 @@ class EnemyType
         int frequency;
         bool blacklisted;
         bool queueBlacklisted;
-        int persistentSize;
+        int itemMemory;
         int maxInQueue;
         HeapType heapType;
         int soundbankHeapLevel;

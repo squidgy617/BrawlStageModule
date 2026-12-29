@@ -325,7 +325,7 @@ sora_enemy.rel file index = 301
 
 **Rotation X** - Blacklisting flags - 1: spawn blacklist - enemy will never spawn except at spawners where they are explicitly whitelisted. 2: queue blacklist - enemy will never even be queued or loaded unless a tour state overrides this. If set to 3, enemies are blacklisted from both spawning and queueing.
 
-**Rotation Y** - Persistent Memory - maximum amount of instance memory the enemy could use at any given time, in addition to the memory used to spawn them
+**Rotation Y** - Item Resource Memory
 
 **Rotation Z** - Frequency of enemy spawns, 1 - 100, 0 means enemy will never spawn
 

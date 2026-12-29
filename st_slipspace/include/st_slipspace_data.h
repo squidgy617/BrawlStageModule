@@ -49,7 +49,7 @@ struct stSlipspaceData {
     float enemyDeleteOffsetLeft;
     float enemyDeleteOffsetUp;
     float enemyDeleteOffsetDown;
-    float reservedResourceMem;
+    float _unused;
     int p1maxSpawns;
     int p2maxSpawns;
     int p3maxSpawns;

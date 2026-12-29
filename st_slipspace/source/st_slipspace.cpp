@@ -353,7 +353,7 @@ void stSlipspace::update(float deltaFrame)
                     newEnemyType->blacklisted = (enemyFlags & (1 << 0)) != 0;
                     newEnemyType->queueBlacklisted = (enemyFlags & (1 << 1)) != 0;
                     newEnemyType->resourceMemory = 0;
-                    newEnemyType->persistentSize = resNodeData->m_rotation.m_y;
+                    newEnemyType->itemMemory = resNodeData->m_rotation.m_y;
                     newEnemyType->loading = false;
                     newEnemyType->loaded = false;
                     newEnemyType->soundbankHeapLevel = -1;
@@ -544,7 +544,8 @@ void stSlipspace::update(float deltaFrame)
                 emManager *enemyManager = emManager::getInstance();
                 int enemyCreateId = enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)enemyToSpawn->enemyId);
                 // Check if enemy archive is already loaded
-                bool enemyLoaded = enemyManager->isCompArchive(enemyCreateId) && (enemyToSpawn->itemId <= 0 || itemManager->isCompItemKindArchive((itKind)enemyToSpawn->itemId, 0, true));
+                bool itemLoaded = enemyToSpawn->itemId <= 0 || itemManager->isCompItemKindArchive((itKind)enemyToSpawn->itemId, 0, true);
+                bool enemyLoaded = enemyManager->isCompArchive(enemyCreateId) && itemLoaded;
                 // Check if shared enemies are already loaded
                 bool sharedEnemyLoaded = false;
                 int sharedResourceSize = 0;
@@ -564,7 +565,7 @@ void stSlipspace::update(float deltaFrame)
                         }
                     }
                 }
-                int availableStageMemory = gfHeapManager::getMaxFreeSize(Heaps::StageResource) - stageData->reservedResourceMem;
+                int availableStageMemory = gfHeapManager::getMaxFreeSize(Heaps::StageResource);
                 int myAvailableMemory = availableStageMemory;
                 int availablePokemonMemory = gfHeapManager::getMaxFreeSize(Heaps::PokemonResource);
                 enemyToSpawn->loaded = enemyLoaded;
@@ -578,16 +579,16 @@ void stSlipspace::update(float deltaFrame)
                     // Only load enemy if there is space to do so
                     bool loadEnemy = false;
                     HeapType heap = Heaps::StageResource;
-                    if ((sharedEnemyLoaded && sharedEnemyHeap == Heaps::StageResource && sharedResourceSize < availableStageMemory) 
-                    || enemyToSpawn->assetSize < availableStageMemory)
+                    if (((sharedEnemyLoaded && sharedEnemyHeap == Heaps::StageResource && sharedResourceSize < availableStageMemory) 
+                    || enemyToSpawn->assetSize < availableStageMemory) && (itemLoaded || enemyToSpawn->itemMemory < availableStageMemory))
                     {
                         // OSReport("Loading enemy %d into StageResource. Available memory: %d \n", enemyToSpawn->enemyId, availableStageMemory);
                         loadEnemy = true;
 
                     }
                     // Check PokemonResource if StageResource is full
-                    else if ((sharedEnemyLoaded && sharedEnemyHeap == Heaps::PokemonResource && sharedResourceSize < availablePokemonMemory) 
-                    || enemyToSpawn->assetSize < availablePokemonMemory)
+                    else if (((sharedEnemyLoaded && sharedEnemyHeap == Heaps::PokemonResource && sharedResourceSize < availablePokemonMemory) 
+                    || enemyToSpawn->assetSize < availablePokemonMemory) && (itemLoaded || enemyToSpawn->itemMemory < availableStageMemory)) // Items always load into StageResource, so even if we have room in PokemonResource we need to check there for the item
                     {
                         // OSReport("Loading enemy %d into PokemonResource. Available memory: %d \n", enemyToSpawn->enemyId, availablePokemonMemory);
                         loadEnemy = true;
@@ -716,33 +717,19 @@ void stSlipspace::update(float deltaFrame)
                         }
                     }
                 }
-                // Get allocation needed for all current enemies
-                int minStageInstance = 0;
-                int minItemExtraResource = 0;
-                for (int i = 0; i < _spawnedEnemyTypes.size(); i++)
-                {
-                    if (_spawnedEnemyTypes[i]->heapType == Heaps::StageInstance)
-                    {
-                        minStageInstance += _spawnedEnemyTypes[i]->enemyType->persistentSize;
-                    }
-                    else if (_spawnedEnemyTypes[i]->heapType == Heaps::ItemExtraResource)
-                    {
-                        minItemExtraResource += _spawnedEnemyTypes[i]->enemyType->persistentSize;
-                    }
-                }
                 // Check if enemy can be spawned
                 if (enemyToSpawn->loaded && _spawners[si]->timer <= 0 
-                    && ((enemyToSpawn->size + enemyToSpawn->persistentSize + minStageInstance) < availableStageInstance
-                    || (enemyToSpawn->size + enemyToSpawn->persistentSize + minItemExtraResource) < availableItemExtraResource)
+                    && (enemyToSpawn->size < availableStageInstance
+                    || enemyToSpawn->size < availableItemExtraResource)
                     && whitelisted && !blacklisted)
                 {
                     // Select heap to use
                     HeapType heap = Heaps::StageInstance;
-                    if ((enemyToSpawn->size + enemyToSpawn->persistentSize + minStageInstance) < availableStageInstance)
+                    if (enemyToSpawn->size < availableStageInstance)
                     {
                         heap = Heaps::StageInstance;
                     }
-                    else if ((enemyToSpawn->size + enemyToSpawn->persistentSize + minItemExtraResource) < availableItemExtraResource)
+                    else if (enemyToSpawn->size < availableItemExtraResource)
                     {
                         heap = Heaps::ItemExtraResource;
                     }
