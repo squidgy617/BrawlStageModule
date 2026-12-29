@@ -592,7 +592,7 @@ void stSlipspace::update(float deltaFrame)
                         // OSReport("Loading enemy %d into PokemonResource. Available memory: %d \n", enemyToSpawn->enemyId, availablePokemonMemory);
                         loadEnemy = true;
                         heap = Heaps::PokemonResource;
-                        int myAvailableMemory = availablePokemonMemory;
+                        myAvailableMemory = availablePokemonMemory;
                     }
                     if (loadEnemy == true)
                     {
@@ -1029,7 +1029,7 @@ void stSlipspace::update(float deltaFrame)
         }
     }
 
-    // OSReport("Instance memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::StageInstance));
+    // OSReport("Resource memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::StageResource));
     // OSReport("ItemExtra memory %d \n", gfHeapManager::getMaxFreeSize(Heaps::ItemExtraResource));
 
     // Debug code to display unloaded enemy soundbanks
