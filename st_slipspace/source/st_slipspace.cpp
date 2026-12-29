@@ -2849,11 +2849,17 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
                     && (_spawnQueue.size() <= 0 || _enemyTypes[_spawnQueue[0]]->enemyId != spawnedEnemy->enemyType->enemyId))
                 {
                     OSReport("Unloading resources for enemy %d. \n", spawnedEnemy->enemyType->enemyId);
-                    // Get enemyCreateId from the SlipspaceEnemy instance, because otherwise we can't find one for removed enemies
-                    int enemyCreateId = spawnedEnemy->enemyCreateId; // enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)spawnedEnemy->enemyType->enemyId);
+                    int enemyCreateId = enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)spawnedEnemy->enemyType->enemyId);
                     enemyManager->removeArchive(enemyCreateId);
-                    spawnedEnemy->enemyType->loaded = false;
-                    spawnedEnemy->enemyType->loading = false;
+                    // Mark all enemies that share the enemy ID as unloaded
+                    for (int i = 0; i < _enemyTypes.size(); i++)
+                    {
+                        if (_enemyTypes[i]->enemyId == spawnedEnemy->enemyType->enemyId)
+                        {
+                            _enemyTypes[i]->loaded = false;
+                            _enemyTypes[i]->loading = false;
+                        }
+                    }
                 }
 
                 // Remove from CPU list
