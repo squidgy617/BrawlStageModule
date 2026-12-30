@@ -57,6 +57,7 @@ Vector<EnemySpawner*> _spawners(Heaps::StageInstance); // List of spawners in st
 Vector<u32> _spawnQueue(Heaps::StageInstance); // Holds queued spawns
 Vector<EnemyType*> _enemyTypes(Heaps::StageInstance); // List of enemy types in stage
 Vector<EnemyGroup*> _enemyGroups(Heaps::StageInstance); // List of enemy groups in stage
+Vector<EnemyItem*> _enemyItems(Heaps::StageInstance); // List of enemey items in stage
 Vector<SlipspaceEnemy*> _spawnedEnemyTypes(Heaps::StageInstance); // List of currently spawned enemies in the stage
 GameRule _gameMode; // Selected game mode
 Vector<RespawnPoint*> _respawnPoints(Heaps::StageInstance); // List of respawn points in stage
@@ -343,7 +344,6 @@ void stSlipspace::update(float deltaFrame)
                     EnemyType* newEnemyType = new (Heaps::StageInstance) EnemyType();
                     newEnemyType->index = maxEnemyIndex;
                     newEnemyType->enemyId = resNodeData->m_scale.m_x;
-                    newEnemyType->itemId = resNodeData->m_scale.m_y;
                     newEnemyType->startStatus = resNodeData->m_scale.m_z;
                     newEnemyType->size = resNodeData->m_translation.m_y;
                     newEnemyType->assetSize = resNodeData->m_translation.m_z;
@@ -353,7 +353,6 @@ void stSlipspace::update(float deltaFrame)
                     newEnemyType->blacklisted = (enemyFlags & (1 << 0)) != 0;
                     newEnemyType->queueBlacklisted = (enemyFlags & (1 << 1)) != 0;
                     newEnemyType->resourceMemory = 0;
-                    newEnemyType->itemMemory = resNodeData->m_rotation.m_y;
                     newEnemyType->loading = false;
                     newEnemyType->loaded = false;
                     newEnemyType->soundbankHeapLevel = -1;
@@ -449,6 +448,19 @@ void stSlipspace::update(float deltaFrame)
             // _spawnQueue.push(13);
             // _spawnQueue.push(4);
             // _spawnQueue.push(8);
+            // Initialize enemy items
+            itemsIndex = ground->getNodeIndex(0, "EnemyItems");
+            endIndex = ground->getNodeIndex(0, "Spawners");
+            for (int i = itemsIndex + 1; i < endIndex; i++)
+            {
+                nw4r::g3d::ResNodeData* resNodeData = ground->m_sceneModels[0]->m_resMdl.GetResNode(i).ptr();
+                EnemyItem* newEnemyItem = new (Heaps::StageInstance) EnemyItem();
+                newEnemyItem->enemyId = resNodeData->m_scale.m_x;
+                newEnemyItem->itemId = resNodeData->m_scale.m_y;
+                newEnemyItem->variantId = resNodeData->m_scale.m_z;
+                newEnemyItem->itemResourceSize = resNodeData->m_translation.m_z;
+                _enemyItems.push(newEnemyItem);
+            }
             // Initialize spawner motion paths
             for (int i = 0; i < _spawnerCount; i++)
             {
@@ -544,8 +556,8 @@ void stSlipspace::update(float deltaFrame)
                 emManager *enemyManager = emManager::getInstance();
                 int enemyCreateId = enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)enemyToSpawn->enemyId);
                 // Check if enemy archive is already loaded
-                bool itemLoaded = enemyToSpawn->itemId <= 0 || itemManager->isCompItemKindArchive((itKind)enemyToSpawn->itemId, 0, true);
-                bool enemyLoaded = enemyManager->isCompArchive(enemyCreateId) && itemLoaded;
+                bool itemsLoaded = isEnemyItemsLoaded(enemyToSpawn);
+                bool enemyLoaded = enemyManager->isCompArchive(enemyCreateId) && itemsLoaded;
                 // Check if shared enemies are already loaded
                 bool sharedEnemyLoaded = false;
                 int sharedResourceSize = 0;
@@ -574,13 +586,18 @@ void stSlipspace::update(float deltaFrame)
                 {
                     break;
                 }
+                // If an enemy's item is being removed, break so we don't run into a race condition where the item is removed after they load
+                if (isEnemyItemPendingRemoval(enemyToSpawn))
+                {
+                    break;
+                }
                 if (!enemyLoaded && !enemyToSpawn->loading)
                 {
                     // Only load enemy if there is space to do so
                     bool loadEnemy = false;
                     HeapType heap = Heaps::StageResource;
                     if (((sharedEnemyLoaded && sharedEnemyHeap == Heaps::StageResource && sharedResourceSize < availableStageMemory) 
-                    || enemyToSpawn->assetSize < availableStageMemory) && (itemLoaded || enemyToSpawn->itemMemory < availableStageMemory))
+                    || enemyToSpawn->assetSize < availableStageMemory) && (itemsLoaded || getTotalItemMemory(enemyToSpawn) < availableStageMemory))
                     {
                         // OSReport("Loading enemy %d into StageResource. Available memory: %d \n", enemyToSpawn->enemyId, availableStageMemory);
                         loadEnemy = true;
@@ -588,7 +605,7 @@ void stSlipspace::update(float deltaFrame)
                     }
                     // Check PokemonResource if StageResource is full
                     else if (((sharedEnemyLoaded && sharedEnemyHeap == Heaps::PokemonResource && sharedResourceSize < availablePokemonMemory) 
-                    || enemyToSpawn->assetSize < availablePokemonMemory) && (itemLoaded || enemyToSpawn->itemMemory < availableStageMemory)) // Items always load into StageResource, so even if we have room in PokemonResource we need to check there for the item
+                    || enemyToSpawn->assetSize < availablePokemonMemory) && (itemsLoaded || getTotalItemMemory(enemyToSpawn) < availableStageMemory)) // Items always load into StageResource, so even if we have room in PokemonResource we need to check there for the item
                     {
                         // OSReport("Loading enemy %d into PokemonResource. Available memory: %d \n", enemyToSpawn->enemyId, availablePokemonMemory);
                         loadEnemy = true;
@@ -617,10 +634,7 @@ void stSlipspace::update(float deltaFrame)
                                 }
                             }
                         }
-                        if (enemyToSpawn->itemId > 0)
-                        {
-                            itemManager->preloadItemKindArchive((itKind)enemyToSpawn->itemId, 0, itArchive::Temp, true);
-                        }
+                        loadEnemyItems(enemyToSpawn);
                         enemyToSpawn->loading = true;
                         enemyToSpawn->resourceMemory = myAvailableMemory;
                         enemyToSpawn->heapType = heap;
@@ -1372,6 +1386,16 @@ void stSlipspace::clearHeap() {
         }
     }
     _enemyGroups.~Vector<EnemyGroup*>();
+
+    for (int i = 0; i < _enemyItems.size(); i++)
+    {
+        if (_enemyItems[i] != NULL)
+        {
+            delete _enemyItems[i];
+            _enemyItems[i] = NULL;
+        }
+    }
+    _enemyItems.~Vector<EnemyItem*>();
 
     for (int i = 0; i < _spawners.size(); i++)
     {
@@ -2838,6 +2862,8 @@ stDestroyBossParamCommon stSlipspace::getDestroyBossParamCommon(u32 test, int en
                     OSReport("Unloading resources for enemy %d. \n", spawnedEnemy->enemyType->enemyId);
                     int enemyCreateId = enemyManager->getPreloadArchiveCreateIdFromKind((EnemyKind)spawnedEnemy->enemyType->enemyId);
                     enemyManager->removeArchive(enemyCreateId);
+                    // Unload enemy items if there are no enemies queued or spawned that use it
+                    unloadEnemyItems(spawnedEnemy->enemyType);
                     // Mark all enemies that share the enemy ID as unloaded
                     for (int i = 0; i < _enemyTypes.size(); i++)
                     {
@@ -3283,6 +3309,158 @@ bool stSlipspace::isEnemyAllowedToSpawn(EnemyType* enemyType)
         }
     }
     return !enemyType->blacklisted;
+}
+
+bool stSlipspace::removeItemArchive(itKind itemKind, int variant)
+{
+    if (itemKind == Item_Common)
+    {
+        return false;
+    }
+
+    itManager* itemManager = itManager::getInstance();
+
+    bool queued = false;
+    soArrayList<itArchive*, 128>& archives = itemManager->m_itArchiveArrayList;
+
+    if (itemManager != NULL)
+    {
+        for (int i = 0; i < archives.size(); i++)
+        {
+            itArchive* archive = archives.at(i);
+            // Find the archive
+            if (archive != NULL && (archive->m_itKind == itemKind) && archive->m_itVariation == variant && archive->m_numItemsActive == 0)
+            {
+                archive->m_4 = 1; // m_4 is the flag to queue the archive to be removed by the game
+                queued = true;
+            }
+        }
+    }
+
+    return queued;
+}
+
+bool stSlipspace::isEnemyItemPendingRemoval(EnemyType* enemyType)
+{
+    itManager* itemManager = itManager::getInstance();
+
+    soArrayList<itArchive*, 128>& archives = itemManager->m_itArchiveArrayList;
+
+    if (itemManager != NULL)
+    {
+        for (int i = 0; i < _enemyItems.size(); i++)
+        {
+            if (enemyType->enemyId == _enemyItems[i]->enemyId)
+            {
+                for (int j = 0; j < archives.size(); j++)
+                {
+                    itArchive* archive = archives.at(j);
+                    // Find the archive
+                    if (archive != NULL && archive->m_itKind == _enemyItems[i]->itemId && archive->m_itVariation == _enemyItems[i]->variantId)
+                    {
+                        if (archive->m_4 == 1) // m_4 is the flag to queue the archive to be removed by the game
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+bool stSlipspace::isEnemyItemsLoaded(EnemyType* enemyType)
+{
+    itManager* itemManager = itManager::getInstance();
+    for (int i = 0; i < _enemyItems.size(); i++)
+    {
+        if (enemyType->enemyId == _enemyItems[i]->enemyId)
+        {
+            // If any of the enemy's items aren't loaded, return false
+            if (!itemManager->isCompItemKindArchive((itKind)_enemyItems[i]->itemId, _enemyItems[i]->variantId, true))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+int stSlipspace::getTotalItemMemory(EnemyType* enemyType)
+{
+    int totalItemMemory = 0;
+    for (int i = 0; i < _enemyItems.size(); i++)
+    {
+        if (enemyType->enemyId == _enemyItems[i]->enemyId)
+        {
+            totalItemMemory += _enemyItems[i]->itemResourceSize;
+        }
+    }
+    return totalItemMemory;
+}
+
+void stSlipspace::loadEnemyItems(EnemyType* enemyType)
+{
+    itManager* itemManager = itManager::getInstance();
+    for (int i = 0; i < _enemyItems.size(); i++)
+    {
+        if (enemyType->enemyId == _enemyItems[i]->enemyId)
+        {
+            itemManager->preloadItemKindArchive((itKind)_enemyItems[i]->itemId, _enemyItems[i]->variantId, itArchive::Temp, true);
+        }
+    }
+}
+
+void stSlipspace::unloadEnemyItems(EnemyType* enemyType)
+{
+    // Iterate through items
+    for (int k = 0; k < _enemyItems.size(); k++)
+    {
+        // Check only items actually associated with this enemy
+        if (_enemyItems[k]->enemyId == enemyType->enemyId)
+        {
+            // Get the item kind
+            itKind itemKind = (itKind)_enemyItems[k]->itemId;
+            int variant = _enemyItems[k]->variantId;
+            bool itemInUse = false;
+            // Check each spawned enemy
+            for (int i = 0; i < _spawnedEnemyTypes.size(); i++)
+            {
+                // Get items for the spawned enemy
+                for (int j = 0; j < _enemyItems.size(); j++)
+                {
+                    // If a spawned enemy item matches the itemKind for this enemy, and the spawned enemy is not the exact same enemy, item is in use
+                    if (_enemyItems[j]->enemyId == _spawnedEnemyTypes[i]->enemyType->enemyId && _enemyItems[j]->itemId == itemKind 
+                    && _enemyItems[j]->variantId == variant && _spawnedEnemyTypes[i]->enemyType->index != enemyType->index)
+                    {
+                        itemInUse = true;
+                        break;
+                    }
+                }
+            }
+            // Check each queued enemy
+            for (int i = 0; i < _spawnQueue.size(); i++)
+            {
+                // Get items for the queued enemy
+                for (int j = 0; j < _enemyItems.size(); j++)
+                {
+                    // If a queued enemy item matches the itemKind for this enemy, item is in use
+                    if (_enemyTypes.size() > _spawnQueue[i] && _enemyItems[j]->enemyId == _enemyTypes[_spawnQueue[i]]->enemyId 
+                    && _enemyItems[j]->itemId == itemKind && _enemyItems[j]->variantId == variant)
+                    {
+                        itemInUse = true;
+                        break;
+                    }
+                }
+            }
+            if (!itemInUse)
+            {
+                removeItemArchive(itemKind, variant);
+            }
+        }
+    }
 }
 
 ST_CLASS_INFO;

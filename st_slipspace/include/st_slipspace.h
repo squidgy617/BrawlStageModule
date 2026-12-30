@@ -61,14 +61,12 @@ class EnemyType
         int startStatus;
         int size;
         int assetSize;
-        int itemId;
         bool loading;
         bool loaded;
         int resourceMemory;
         int frequency;
         bool blacklisted;
         bool queueBlacklisted;
-        int itemMemory;
         int maxInQueue;
         HeapType heapType;
         int soundbankHeapLevel;
@@ -78,6 +76,14 @@ struct EnemyGroupItem
 {
     int enemyId;
     int sharedResourceSize;
+};
+
+struct EnemyItem
+{
+    int enemyId;
+    int itemId;
+    int variantId;
+    int itemResourceSize;
 };
 
 struct EnemyGroup
@@ -305,6 +311,12 @@ public:
     int getEnemyFrequencyOverride(EnemyType* enemyType);
     bool isEnemyAllowedToQueue(EnemyType* enemyType);
     bool isEnemyAllowedToSpawn(EnemyType* enemyType);
+    bool removeItemArchive(itKind itemKind, int variant);
+    bool isEnemyItemPendingRemoval(EnemyType* enemyType);
+    bool isEnemyItemsLoaded(EnemyType* enemyType);
+    int getTotalItemMemory(EnemyType* enemyType);
+    void loadEnemyItems(EnemyType* enemyType);
+    void unloadEnemyItems(EnemyType* enemyType);
 
     //STATIC_CHECK(sizeof(stSlipspace) == 916 + NUM_PLAYERS*4 + sizeof(enemyPacs))
 };
