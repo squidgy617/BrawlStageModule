@@ -78,14 +78,6 @@ struct EnemyGroupItem
     int sharedResourceSize;
 };
 
-struct EnemyItem
-{
-    int enemyId;
-    int itemId;
-    int variantId;
-    int itemResourceSize;
-};
-
 struct EnemyGroup
 {
     Vector<EnemyGroupItem*>* enemies;
@@ -311,12 +303,6 @@ public:
     int getEnemyFrequencyOverride(EnemyType* enemyType);
     bool isEnemyAllowedToQueue(EnemyType* enemyType);
     bool isEnemyAllowedToSpawn(EnemyType* enemyType);
-    bool removeItemArchive(itKind itemKind, int variant);
-    bool isEnemyItemPendingRemoval(EnemyType* enemyType);
-    bool isEnemyItemsLoaded(EnemyType* enemyType);
-    int getTotalItemMemory(EnemyType* enemyType);
-    void loadEnemyItems(EnemyType* enemyType);
-    void unloadEnemyItems(EnemyType* enemyType);
 
     //STATIC_CHECK(sizeof(stSlipspace) == 916 + NUM_PLAYERS*4 + sizeof(enemyPacs))
 };

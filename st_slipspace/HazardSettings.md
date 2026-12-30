@@ -293,7 +293,7 @@ Stage exclusive items must be preloaded using Group 1 of the ItmGen
 
 **Scale Y** - Item Variant
 
-**Scale Z** - Starting status/action
+**Scale Z** - Starting status/action. Setting to a negative number prevents the item from spawning, so it just loads.
 
 **Rotation X** - FileIndex of brres - 10000 (only for stage exclusive items)
 
@@ -342,18 +342,6 @@ When enemies are grouped together, their memory footprint is reduced when any ot
 **Scale X** - Enemy ID
 
 **Translation Z** - Resource memory used by enemy when other enemies in the group are already loaded
-
-## Enemy Items
-
-For enemies that might use items, you need to specify what item those enemies will use. You can do so by adding a child bone to the "EnemyItems" bone. Each child bone has the following properties.
-
-**Scale X** - Enemy ID. The ID of the enemy that the item is for.
-
-**Scale Y** - Item ID to load with the enemy. The item's files will be loaded along with the enemy when the enemy is loaded into the stage to prevent potential crashes if the enemy loads before their item files.
-
-**Scale Z** - Item variant
-
-**Translation Z** - Item resource memory, how much memory is used by the item itself.
 
 ## Spawner Groups
 
