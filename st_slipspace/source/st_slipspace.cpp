@@ -327,6 +327,7 @@ void stSlipspace::update(float deltaFrame)
                         newSpawner->nodeName = nodeName;
                         newSpawner->motionPathIndex = resNodeData->m_translation.m_z;
                         newSpawner->groupIndex = i;
+                        newSpawner->facingDirection = resNodeData->m_rotation.m_x;
                         newSpawner->respawnTimerLength = resNodeData->m_scale.m_x;
                         newSpawner->listSize = 0;
                         newSpawner->listedEnemies = new (Heaps::StageInstance) Vector<u32>(Heaps::StageInstance);
@@ -2234,46 +2235,54 @@ void stSlipspace::putEnemy(EnemyType* enemyToSpawn, int startStatus, Vec2f* pos,
     //OSReport("Preload archive count result: %d \n", enemyManager->getPreloadArchiveCountFromKind(Enemy_Kuribo));
 
     // Calculate facing direction based on nearest player
-    bool playersAlive = false;
-    float shortestDistance = 0.0;
-    Vec3f nearestPos = Vec3f(0,0,0);
-    for (int i = 0; i < g_ftManager->getEntryCount(); i++) 
+    if (spawner->facingDirection == 0)
     {
-        int entryId = g_ftManager->getEntryIdFromIndex(i);
-        Fighter* fighter = g_ftManager->getFighter(entryId, -1);
-        int status = fighter->m_moduleAccesser->getStatusModule().getStatusKind();
-        // Skip dead players
-        if (status != Fighter::Status::Dead)
+        bool playersAlive = false;
+        float shortestDistance = 0.0;
+        Vec3f nearestPos = Vec3f(0,0,0);
+        for (int i = 0; i < g_ftManager->getEntryCount(); i++) 
         {
-            // Get shortest distance
-            Vec3f pos = soExternalValueAccesser::getPos(fighter);
-            float distance = create.m_startPos.distance(&pos);
-            if (!playersAlive || distance < shortestDistance)
+            int entryId = g_ftManager->getEntryIdFromIndex(i);
+            Fighter* fighter = g_ftManager->getFighter(entryId, -1);
+            int status = fighter->m_moduleAccesser->getStatusModule().getStatusKind();
+            // Skip dead players
+            if (status != Fighter::Status::Dead)
             {
-                shortestDistance = distance;
-                nearestPos = pos;
+                // Get shortest distance
+                Vec3f pos = soExternalValueAccesser::getPos(fighter);
+                float distance = create.m_startPos.distance(&pos);
+                if (!playersAlive || distance < shortestDistance)
+                {
+                    shortestDistance = distance;
+                    nearestPos = pos;
+                }
+                playersAlive = true;
             }
-            playersAlive = true;
         }
-    }
-    // Face nearest player
-    if (playersAlive)
-    {
-        if (nearestPos.m_x > create.m_startPos.m_x)
+        // Face nearest player
+        if (playersAlive)
         {
-            create.m_startLr = 1;
+            if (nearestPos.m_x > create.m_startPos.m_x)
+            {
+                create.m_startLr = 1;
+            }
+            else
+            {
+                create.m_startLr = -1;
+            }
         }
+        // Otherwise, pick randomly
         else
         {
-            create.m_startLr = -1;
+            int directions[2] = {-1, 1};
+            int directionIndex = randi(2);
+            create.m_startLr = directions[directionIndex];
         }
     }
-    // Otherwise, pick randomly
+    // If spawner has a set direction, use that instead
     else
     {
-        int directions[2] = {-1, 1};
-        int directionIndex = randi(2);
-        create.m_startLr = directions[directionIndex];
+        create.m_startLr = spawner->facingDirection;
     }
 
     int id = enemyManager->createEnemy(&create);

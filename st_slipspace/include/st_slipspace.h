@@ -46,6 +46,7 @@ struct EnemySpawner
     char* nodeName;
     int motionPathIndex;
     int groupIndex;
+    int facingDirection;
     int respawnTimerLength;
     grTourObject* motionPath;
     int listSize;
